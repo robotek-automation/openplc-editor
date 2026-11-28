@@ -12,6 +12,14 @@ export interface ChangelogEntry {
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    version: '1.16.4',
+    date: '2026-11-28',
+    changes: [
+      'Live values -> initial values lists every value it read, also those already equal to the initial value (greyed, "same"; "Show unchanged" hides them), with a count of how many were read and how many differ. A retained value that had not changed, such as a taught position, showed nowhere before.',
+      'The compiler is brought up to the RoboPLC runtime of core 2.11 and later: an upload no longer warns that the program interface differs from the board\'s.',
+    ],
+  },
+  {
     version: '1.16.3',
     date: '2026-11-28',
     changes: [

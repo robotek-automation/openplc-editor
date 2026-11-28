@@ -12,6 +12,13 @@ export interface ChangelogEntry {
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    version: '1.16.2',
+    date: '2026-11-28',
+    changes: [
+      'nc_link 1.0.2: the panel\'s feed override in simulation stays as set when robocnc restarts or its link comes back (it went back to 100 %).',
+    ],
+  },
+  {
     version: '1.16.1',
     date: '2026-11-24',
     changes: [

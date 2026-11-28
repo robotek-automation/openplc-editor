@@ -2,7 +2,7 @@
  "formatVersion": 1,
  "manifest": {
   "name": "nc_link",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "namespace": "nc_link",
   "functions": [],
   "functionBlocks": [],
@@ -3852,12 +3852,24 @@
       "initialValue": null,
       "documentation": "robocnc has said back the value last written: only then is a difference someone else's",
       "debug": false
+     },
+     {
+      "name": "link_l",
+      "class": "local",
+      "type": {
+       "definition": "base-type",
+       "value": "BOOL"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
      }
     ]
    },
    "body": {
     "language": "st",
-    "value": "(* THE PANEL'S FEED OVERRIDE, IN SIMULATION ONLY (user, 2026-11-20). While simulation runs the panel\n   shows an override button (\"x %\") with a 0..100 % slider; robocnc's override (OVERRIDE_REQ 2050)\n   follows it. Simulation starts at 100 % whatever the slider said last, and its end puts 100 % back.\n   Written only on a change, so RoboStudio's own override is left alone outside simulation.\n   BOTH WAYS (2026-11-24): robocnc's override is read back, so one set in RoboStudio is the panel's\n   too -- it showed only its own last value before. The last change wins, here or there. *)\nrd_ovr(ADDR := 2050);\nIF SimulationActive AND NOT sim_l THEN\n\twant := 100;\n\treq_l := OVR_REQ;\nELSIF SimulationActive AND OVR_REQ <> req_l THEN\n\treq_l := OVR_REQ;\n\twant := LIMIT(0, OVR_REQ, 100);\nELSIF NOT SimulationActive AND sim_l THEN\n\twant := 100;\nELSIF SimulationActive AND want = written AND seen AND CncLinkOk AND rd_ovr.VALID AND rd_ovr.VALUE <> written THEN\n\t(* changed elsewhere (RoboStudio): taken as the panel's value, not written back over *)\n\twant := LIMIT(0, rd_ovr.VALUE, 100);\n\twritten := want;\nEND_IF;\nsim_l := SimulationActive;\n(* written until robocnc has it *)\nIF want <> written AND CncLinkOk THEN\n\twp_ovr(ADDR := 2050, VALUE := want);\n\tIF wp_ovr.DONE THEN written := want; seen := FALSE; END_IF;\nEND_IF;\nIF rd_ovr.VALID AND rd_ovr.VALUE = written THEN seen := TRUE; END_IF;\nST_OVR := want;"
+    "value": "(* THE PANEL'S FEED OVERRIDE, IN SIMULATION ONLY (user, 2026-11-20). While simulation runs the panel\n   shows an override button (\"x %\") with a 0..100 % slider; robocnc's override (OVERRIDE_REQ 2050)\n   follows it. Simulation starts at 100 % whatever the slider said last, and its end puts 100 % back.\n   Written only on a change, so RoboStudio's own override is left alone outside simulation.\n   BOTH WAYS (2026-11-24): robocnc's override is read back, so one set in RoboStudio is the panel's\n   too -- it showed only its own last value before. The last change wins, here or there. *)\nrd_ovr(ADDR := 2050);\n(* robocnc back after a restart or a lost link (2026-11-28): it starts at its own 100 %, which is\n   not someone else's change. The panel's value is written again, and only after robocnc has said\n   it back is a difference taken from RoboStudio. It went back to 100 % before. *)\nIF CncLinkOk AND NOT link_l AND SimulationActive THEN\n\twritten := -1;\n\tseen := FALSE;\nEND_IF;\nlink_l := CncLinkOk;\nIF SimulationActive AND NOT sim_l THEN\n\twant := 100;\n\treq_l := OVR_REQ;\nELSIF SimulationActive AND OVR_REQ <> req_l THEN\n\treq_l := OVR_REQ;\n\twant := LIMIT(0, OVR_REQ, 100);\nELSIF NOT SimulationActive AND sim_l THEN\n\twant := 100;\nELSIF SimulationActive AND want = written AND seen AND CncLinkOk AND rd_ovr.VALID AND rd_ovr.VALUE <> written THEN\n\t(* changed elsewhere (RoboStudio): taken as the panel's value, not written back over *)\n\twant := LIMIT(0, rd_ovr.VALUE, 100);\n\twritten := want;\nEND_IF;\nsim_l := SimulationActive;\n(* written until robocnc has it *)\nIF want <> written AND CncLinkOk THEN\n\twp_ovr(ADDR := 2050, VALUE := want);\n\tIF wp_ovr.DONE THEN written := want; seen := FALSE; END_IF;\nEND_IF;\nIF rd_ovr.VALID AND rd_ovr.VALUE = written THEN seen := TRUE; END_IF;\nST_OVR := want;"
    },
    "documentation": ""
   },

@@ -1,0 +1,5470 @@
+{
+ "formatVersion": 1,
+ "manifest": {
+  "name": "robotek_link",
+  "version": "1.1.0",
+  "namespace": "robotek_link",
+  "functions": [],
+  "functionBlocks": [],
+  "types": [],
+  "globals": [],
+  "headers": [],
+  "isBuiltin": true,
+  "sourceFiles": [],
+  "displayName": "Robotek link (Eckelmann ports)",
+  "description": "The link between a ported Eckelmann dispenser program and robocnc, as a library: the service engineer sees the machine logic only. robocnc in (NCL_IN), the emergency stop and a lost robocnc (NCL_SAFETY), the catalogue, the reference, the program start and stop, robocnc out (NCL_OUT), the HMI developer page, the override, the parameter check and the pump reset. Needs robocnc_link."
+ },
+ "chunks": [],
+ "dependencies": [],
+ "sources": [],
+ "cppBlocks": [],
+ "stPous": [
+  {
+   "name": "DEVCNC",
+   "pouType": "program",
+   "interface": {
+    "variables": [
+     {
+      "name": "CleaningPositionXCoordinate",
+      "class": "external",
+      "type": {
+       "definition": "base-type",
+       "value": "REAL"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "CleaningPositionYCoordinate",
+      "class": "external",
+      "type": {
+       "definition": "base-type",
+       "value": "REAL"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "CleaningPositionZCoordinate",
+      "class": "external",
+      "type": {
+       "definition": "base-type",
+       "value": "REAL"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "CalibrationPositionXCoordinate",
+      "class": "external",
+      "type": {
+       "definition": "base-type",
+       "value": "REAL"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "CalibrationPositionYCoordinate",
+      "class": "external",
+      "type": {
+       "definition": "base-type",
+       "value": "REAL"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "CalibrationPositionZCoordinate",
+      "class": "external",
+      "type": {
+       "definition": "base-type",
+       "value": "REAL"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "CncLinkOk",
+      "class": "external",
+      "type": {
+       "definition": "base-type",
+       "value": "BOOL"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "DevAckSeq",
+      "class": "external",
+      "type": {
+       "definition": "base-type",
+       "value": "INT"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "DevAxisCount",
+      "class": "external",
+      "type": {
+       "definition": "base-type",
+       "value": "INT"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "DevCmd",
+      "class": "external",
+      "type": {
+       "definition": "base-type",
+       "value": "INT"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "DevCmdAcc",
+      "class": "external",
+      "type": {
+       "definition": "base-type",
+       "value": "REAL"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "DevCmdAxis",
+      "class": "external",
+      "type": {
+       "definition": "base-type",
+       "value": "INT"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "DevCmdSeq",
+      "class": "external",
+      "type": {
+       "definition": "base-type",
+       "value": "INT"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "DevCmdTarget",
+      "class": "external",
+      "type": {
+       "definition": "base-type",
+       "value": "REAL"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "DevCmdVel",
+      "class": "external",
+      "type": {
+       "definition": "base-type",
+       "value": "REAL"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "DevJogAcc",
+      "class": "external",
+      "type": {
+       "definition": "array",
+       "value": "ARRAY [0..15] OF REAL",
+       "data": {
+        "baseType": {
+         "definition": "base-type",
+         "value": "REAL"
+        },
+        "dimensions": [
+         {
+          "dimension": "0..15"
+         }
+        ]
+       }
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "DevJogAlive",
+      "class": "external",
+      "type": {
+       "definition": "base-type",
+       "value": "INT"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "DevJogDir",
+      "class": "external",
+      "type": {
+       "definition": "array",
+       "value": "ARRAY [0..15] OF INT",
+       "data": {
+        "baseType": {
+         "definition": "base-type",
+         "value": "INT"
+        },
+        "dimensions": [
+         {
+          "dimension": "0..15"
+         }
+        ]
+       }
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "DevJogTarget",
+      "class": "external",
+      "type": {
+       "definition": "array",
+       "value": "ARRAY [0..15] OF REAL",
+       "data": {
+        "baseType": {
+         "definition": "base-type",
+         "value": "REAL"
+        },
+        "dimensions": [
+         {
+          "dimension": "0..15"
+         }
+        ]
+       }
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "DevJogVel",
+      "class": "external",
+      "type": {
+       "definition": "array",
+       "value": "ARRAY [0..15] OF REAL",
+       "data": {
+        "baseType": {
+         "definition": "base-type",
+         "value": "REAL"
+        },
+        "dimensions": [
+         {
+          "dimension": "0..15"
+         }
+        ]
+       }
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "DevResult",
+      "class": "external",
+      "type": {
+       "definition": "base-type",
+       "value": "INT"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "DevTeachAck",
+      "class": "external",
+      "type": {
+       "definition": "base-type",
+       "value": "INT"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "DevTeachId",
+      "class": "external",
+      "type": {
+       "definition": "base-type",
+       "value": "INT"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "DevTeachResult",
+      "class": "external",
+      "type": {
+       "definition": "base-type",
+       "value": "INT"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "DevTeachSeq",
+      "class": "external",
+      "type": {
+       "definition": "base-type",
+       "value": "INT"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "DevTeachX",
+      "class": "external",
+      "type": {
+       "definition": "base-type",
+       "value": "REAL"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "DevTeachY",
+      "class": "external",
+      "type": {
+       "definition": "base-type",
+       "value": "REAL"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "DevTeachZ",
+      "class": "external",
+      "type": {
+       "definition": "base-type",
+       "value": "REAL"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "EmergencyOK",
+      "class": "external",
+      "type": {
+       "definition": "base-type",
+       "value": "BOOL"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "FlowRegulationPositionZCoordinate",
+      "class": "external",
+      "type": {
+       "definition": "base-type",
+       "value": "REAL"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "HomePositionXCoordinate",
+      "class": "external",
+      "type": {
+       "definition": "base-type",
+       "value": "REAL"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "HomePositionYCoordinate",
+      "class": "external",
+      "type": {
+       "definition": "base-type",
+       "value": "REAL"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "MaintenancePositionXCoordinate",
+      "class": "external",
+      "type": {
+       "definition": "base-type",
+       "value": "REAL"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "MaintenancePositionYCoordinate",
+      "class": "external",
+      "type": {
+       "definition": "base-type",
+       "value": "REAL"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "MaintenancePositionZCoordinate",
+      "class": "external",
+      "type": {
+       "definition": "base-type",
+       "value": "REAL"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "ManuelDispensingPositionXCoordinate",
+      "class": "external",
+      "type": {
+       "definition": "base-type",
+       "value": "REAL"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "ManuelDispensingPositionYCoordinate",
+      "class": "external",
+      "type": {
+       "definition": "base-type",
+       "value": "REAL"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "ManuelDispensingPositionZCoordinate",
+      "class": "external",
+      "type": {
+       "definition": "base-type",
+       "value": "REAL"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "NcFaultStop",
+      "class": "external",
+      "type": {
+       "definition": "base-type",
+       "value": "BOOL"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "NcProgramRunning",
+      "class": "external",
+      "type": {
+       "definition": "base-type",
+       "value": "BOOL"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "P_DIRTY",
+      "class": "external",
+      "type": {
+       "definition": "array",
+       "value": "ARRAY [0..2047] OF BOOL",
+       "data": {
+        "baseType": {
+         "definition": "base-type",
+         "value": "BOOL"
+        },
+        "dimensions": [
+         {
+          "dimension": "0..2047"
+         }
+        ]
+       }
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "P_VAL",
+      "class": "external",
+      "type": {
+       "definition": "array",
+       "value": "ARRAY [0..2047] OF REAL",
+       "data": {
+        "baseType": {
+         "definition": "base-type",
+         "value": "REAL"
+        },
+        "dimensions": [
+         {
+          "dimension": "0..2047"
+         }
+        ]
+       }
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "S1XOffset",
+      "class": "external",
+      "type": {
+       "definition": "base-type",
+       "value": "REAL"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "S1YOffset",
+      "class": "external",
+      "type": {
+       "definition": "base-type",
+       "value": "REAL"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "S1ZOffset",
+      "class": "external",
+      "type": {
+       "definition": "base-type",
+       "value": "REAL"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "S2XOffset",
+      "class": "external",
+      "type": {
+       "definition": "base-type",
+       "value": "REAL"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "S2YOffset",
+      "class": "external",
+      "type": {
+       "definition": "base-type",
+       "value": "REAL"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "S2ZOffset",
+      "class": "external",
+      "type": {
+       "definition": "base-type",
+       "value": "REAL"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "WastePositionXCoordinate",
+      "class": "external",
+      "type": {
+       "definition": "base-type",
+       "value": "REAL"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "WastePositionYCoordinate",
+      "class": "external",
+      "type": {
+       "definition": "base-type",
+       "value": "REAL"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "WastePositionZCoordinate",
+      "class": "external",
+      "type": {
+       "definition": "base-type",
+       "value": "REAL"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "ax",
+      "class": "local",
+      "type": {
+       "definition": "user-data-type",
+       "value": "RCNC_AXIS_CMD"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "wp_t",
+      "class": "local",
+      "type": {
+       "definition": "user-data-type",
+       "value": "WRITE_PARAM_REAL"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "wp_v",
+      "class": "local",
+      "type": {
+       "definition": "user-data-type",
+       "value": "WRITE_PARAM_REAL"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "wp_a",
+      "class": "local",
+      "type": {
+       "definition": "user-data-type",
+       "value": "WRITE_PARAM_REAL"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "wp_home",
+      "class": "local",
+      "type": {
+       "definition": "user-data-type",
+       "value": "WRITE_PARAM_INT"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "lease",
+      "class": "local",
+      "type": {
+       "definition": "user-data-type",
+       "value": "TON"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "last_word",
+      "class": "local",
+      "type": {
+       "definition": "array",
+       "value": "ARRAY [0..15] OF INT",
+       "data": {
+        "baseType": {
+         "definition": "base-type",
+         "value": "INT"
+        },
+        "dimensions": [
+         {
+          "dimension": "0..15"
+         }
+        ]
+       }
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "first",
+      "class": "local",
+      "type": {
+       "definition": "base-type",
+       "value": "BOOL"
+      },
+      "location": "",
+      "initialValue": "TRUE",
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "last_seq",
+      "class": "local",
+      "type": {
+       "definition": "base-type",
+       "value": "INT"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "last_teach",
+      "class": "local",
+      "type": {
+       "definition": "base-type",
+       "value": "INT"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "alive_last",
+      "class": "local",
+      "type": {
+       "definition": "base-type",
+       "value": "INT"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "jog_on",
+      "class": "local",
+      "type": {
+       "definition": "array",
+       "value": "ARRAY [0..15] OF BOOL",
+       "data": {
+        "baseType": {
+         "definition": "base-type",
+         "value": "BOOL"
+        },
+        "dimensions": [
+         {
+          "dimension": "0..15"
+         }
+        ]
+       }
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "jog_d",
+      "class": "local",
+      "type": {
+       "definition": "array",
+       "value": "ARRAY [0..15] OF INT",
+       "data": {
+        "baseType": {
+         "definition": "base-type",
+         "value": "INT"
+        },
+        "dimensions": [
+         {
+          "dimension": "0..15"
+         }
+        ]
+       }
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "jog_t",
+      "class": "local",
+      "type": {
+       "definition": "array",
+       "value": "ARRAY [0..15] OF REAL",
+       "data": {
+        "baseType": {
+         "definition": "base-type",
+         "value": "REAL"
+        },
+        "dimensions": [
+         {
+          "dimension": "0..15"
+         }
+        ]
+       }
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "jog_v",
+      "class": "local",
+      "type": {
+       "definition": "array",
+       "value": "ARRAY [0..15] OF REAL",
+       "data": {
+        "baseType": {
+         "definition": "base-type",
+         "value": "REAL"
+        },
+        "dimensions": [
+         {
+          "dimension": "0..15"
+         }
+        ]
+       }
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "want",
+      "class": "local",
+      "type": {
+       "definition": "base-type",
+       "value": "BOOL"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "again",
+      "class": "local",
+      "type": {
+       "definition": "base-type",
+       "value": "BOOL"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "refuse",
+      "class": "local",
+      "type": {
+       "definition": "base-type",
+       "value": "INT"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "res",
+      "class": "local",
+      "type": {
+       "definition": "base-type",
+       "value": "INT"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "a",
+      "class": "local",
+      "type": {
+       "definition": "base-type",
+       "value": "INT"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "c",
+      "class": "local",
+      "type": {
+       "definition": "base-type",
+       "value": "INT"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "k",
+      "class": "local",
+      "type": {
+       "definition": "base-type",
+       "value": "INT"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "x",
+      "class": "local",
+      "type": {
+       "definition": "base-type",
+       "value": "REAL"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "y",
+      "class": "local",
+      "type": {
+       "definition": "base-type",
+       "value": "REAL"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "z",
+      "class": "local",
+      "type": {
+       "definition": "base-type",
+       "value": "REAL"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     }
+    ]
+   },
+   "body": {
+    "language": "st",
+    "value": "(* THE HMI'S DEVELOPER PAGE, WITH THE PLC RUNNING. robocnc takes axis commands only from the\n   PLC while one is linked (TCPModbusServer::writeIsProtected), so the page asks here and this\n   program passes them on -- the way PLC_PRG drives the pumps, through the same blocks. Nothing\n   moves while a program runs, the emergency stop is pressed or a fault has stopped the machine;\n   a stop is always taken. A program of its own, called by the task after PLC_PRG, so the\n   original programs are unchanged.\n\n   THE MAILBOX (written by the HMI, by name):\n     DevCmdSeq   bumped for each command; DevCmd, DevCmdAxis, DevCmdTarget/Vel/Acc its words.\n                 DevCmd: robocnc's axis codes 10 enable, 99 disable, 20 home, 80 stop, 91 clear\n                 fault, 100 move relative, 101 move absolute (machine coordinates); for every\n                 axis 0..DevAxisCount-1: 1010 enable, 1099 disable, 1080 stop, 1000 home all\n                 (robocnc's own order, axes.json home_order).\n     DevAckSeq   = DevCmdSeq once taken; DevResult 0 done, 1 a program is running, 2 the\n                 emergency stop, 3 the machine is stopped by a fault (Reset first), 4 not a\n                 command / no such axis, 5 robocnc is not linked.\n     DevJog*     the held jogs, per axis (the joystick moves X and Y together): DevJogDir[a]\n                 (-1/0/+1), DevJogTarget[a] (where it runs to: the end of travel), DevJogVel[a],\n                 DevJogAcc[a]; and DevJogAlive, renewed by the page while anything is held: 500 ms\n                 without a renewal and every jog stops (a closed browser cannot leave one running).\n                 A speed changed by more than 4 % (the joystick's deflection) issues the move again.\n     DevTeachSeq, DevTeachId  set a position to where the tool tip is now (P0..P2: the actual\n                 position less the active tool, robocnc's TCP). Kept (RETAIN) and sent to robocnc\n                 as the program parameter it feeds. DevTeachAck/Result as above, DevTeachX/Y/Z\n                 the values taken. Ids: 1 waste, 2 wet cleaning, 3 maintenance, 4 manual\n                 dispensing, 5 calibration, 6 table 1 reference (S1), 7 table 2 reference (S2),\n                 8 home position (X, Y: its Z is the machine's top less the tool), 9 flow\n                 regulation height (Z). *)\nIF first THEN\n\tfirst := FALSE;\n\tlast_seq := DevCmdSeq;\n\tlast_teach := DevTeachSeq;\n\talive_last := DevJogAlive;\nEND_IF;\n\nIF NOT CncLinkOk THEN refuse := 5;\nELSIF NcProgramRunning THEN refuse := 1;\nELSIF NOT EmergencyOK THEN refuse := 2;\nELSIF NcFaultStop THEN refuse := 3;\nELSE refuse := 0;\nEND_IF;\n\n(* ---- one command ---- *)\nIF DevCmdSeq <> last_seq THEN\n\tlast_seq := DevCmdSeq;\n\tres := refuse;\n\t(* a stop is always taken, a program running or not *)\n\tIF (DevCmd = 80 OR DevCmd = 1080) AND CncLinkOk THEN res := 0; END_IF;\n\ta := DevCmdAxis;\n\tIF res = 0 THEN\n\t\tIF DevCmd = 10 OR DevCmd = 99 OR DevCmd = 20 OR DevCmd = 80 OR DevCmd = 91 THEN\n\t\t\tIF a < 0 OR a > 15 THEN\n\t\t\t\tres := 4;\n\t\t\tELSE\n\t\t\t\t(* robocnc acts on a CHANGE of the word: the same command again is preceded by a stop *)\n\t\t\t\tIF last_word[a] = DevCmd AND DevCmd <> 80 THEN ax(ID := a, CMD := 80); END_IF;\n\t\t\t\tax(ID := a, CMD := DevCmd);\n\t\t\t\tlast_word[a] := DevCmd;\n\t\t\tEND_IF;\n\t\tELSIF DevCmd = 100 OR DevCmd = 101 THEN\n\t\t\tIF a < 0 OR a > 15 THEN\n\t\t\t\tres := 4;\n\t\t\tELSE\n\t\t\t\twp_t(ADDR := 3000 + 2 * a, VALUE := DevCmdTarget);\n\t\t\t\twp_v(ADDR := 3100 + 2 * a, VALUE := DevCmdVel);\n\t\t\t\twp_a(ADDR := 3200 + 2 * a, VALUE := DevCmdAcc);\n\t\t\t\tIF last_word[a] = DevCmd THEN ax(ID := a, CMD := 80); END_IF;\n\t\t\t\tax(ID := a, CMD := DevCmd);\n\t\t\t\tlast_word[a] := DevCmd;\n\t\t\tEND_IF;\n\t\tELSIF DevCmd = 1000 THEN\n\t\t\twp_home(ADDR := 2068, VALUE := 1);\n\t\tELSIF DevCmd = 1010 OR DevCmd = 1099 OR DevCmd = 1080 THEN\n\t\t\tc := DevCmd - 1000;\n\t\t\tFOR k := 0 TO 15 DO\n\t\t\t\tIF k < DevAxisCount THEN\n\t\t\t\t\tIF last_word[k] = c AND c <> 80 THEN ax(ID := k, CMD := 80); END_IF;\n\t\t\t\t\tax(ID := k, CMD := c);\n\t\t\t\t\tlast_word[k] := c;\n\t\t\t\tEND_IF;\n\t\t\tEND_FOR;\n\t\tELSE\n\t\t\tres := 4;\n\t\tEND_IF;\n\tEND_IF;\n\tDevResult := res;\n\tDevAckSeq := last_seq;\nEND_IF;\n\n(* ---- the held jogs: a move to the end of travel while the page renews it ---- *)\nIF DevJogAlive <> alive_last THEN\n\talive_last := DevJogAlive;\n\tlease(IN := FALSE, PT := T#500ms);\nEND_IF;\nlease(IN := TRUE, PT := T#500ms);\nFOR k := 0 TO 15 DO\n\twant := DevJogDir[k] <> 0 AND DevJogVel[k] > 0.0 AND NOT lease.Q AND refuse = 0;\n\tIF jog_on[k] AND NOT want THEN\n\t\tax(ID := k, CMD := 80);\n\t\tlast_word[k] := 80;\n\t\tjog_on[k] := FALSE;\n\tEND_IF;\n\tagain := jog_on[k] AND want AND (DevJogDir[k] <> jog_d[k] OR DevJogTarget[k] <> jog_t[k]\n\t         OR ABS(DevJogVel[k] - jog_v[k]) > 0.04 * jog_v[k]);\n\tIF want AND (NOT jog_on[k] OR again) THEN\n\t\tjog_d[k] := DevJogDir[k];\n\t\tjog_t[k] := DevJogTarget[k];\n\t\tjog_v[k] := DevJogVel[k];\n\t\twp_t(ADDR := 3000 + 2 * k, VALUE := DevJogTarget[k]);\n\t\twp_v(ADDR := 3100 + 2 * k, VALUE := DevJogVel[k]);\n\t\twp_a(ADDR := 3200 + 2 * k, VALUE := DevJogAcc[k]);\n\t\tIF last_word[k] = 101 THEN ax(ID := k, CMD := 80); END_IF;\n\t\tax(ID := k, CMD := 101);\n\t\tlast_word[k] := 101;\n\t\tjog_on[k] := TRUE;\n\tEND_IF;\nEND_FOR;\n\n(* ---- set a position to where the tool tip is ---- *)\nIF DevTeachSeq <> last_teach THEN\n\tlast_teach := DevTeachSeq;\n\tx := P_VAL[0];\n\ty := P_VAL[1];\n\tz := P_VAL[2];\n\tIF NOT CncLinkOk THEN\n\t\tres := 5;\n\tELSIF NcProgramRunning THEN\n\t\tres := 1;\n\tELSE\n\t\tres := 0;\n\t\tCASE DevTeachId OF\n\t\t\t1:\n\t\t\t\tWastePositionXCoordinate := x; WastePositionYCoordinate := y; WastePositionZCoordinate := z;\n\t\t\t\tP_VAL[1811] := x; P_VAL[1812] := y; P_VAL[1813] := z;\n\t\t\t\tP_DIRTY[1811] := TRUE; P_DIRTY[1812] := TRUE; P_DIRTY[1813] := TRUE;\n\t\t\t2:\n\t\t\t\tCleaningPositionXCoordinate := x; CleaningPositionYCoordinate := y; CleaningPositionZCoordinate := z;\n\t\t\t\tP_VAL[1801] := x; P_VAL[1802] := y; P_VAL[1803] := z;\n\t\t\t\tP_DIRTY[1801] := TRUE; P_DIRTY[1802] := TRUE; P_DIRTY[1803] := TRUE;\n\t\t\t3:\n\t\t\t\tMaintenancePositionXCoordinate := x; MaintenancePositionYCoordinate := y; MaintenancePositionZCoordinate := z;\n\t\t\t\tP_VAL[1821] := x; P_VAL[1822] := y; P_VAL[1823] := z;\n\t\t\t\tP_DIRTY[1821] := TRUE; P_DIRTY[1822] := TRUE; P_DIRTY[1823] := TRUE;\n\t\t\t4:\n\t\t\t\tManuelDispensingPositionXCoordinate := x; ManuelDispensingPositionYCoordinate := y;\n\t\t\t\tManuelDispensingPositionZCoordinate := z;\n\t\t\t\tP_VAL[1831] := x; P_VAL[1832] := y; P_VAL[1833] := z;\n\t\t\t\tP_DIRTY[1831] := TRUE; P_DIRTY[1832] := TRUE; P_DIRTY[1833] := TRUE;\n\t\t\t5:\n\t\t\t\tCalibrationPositionXCoordinate := x; CalibrationPositionYCoordinate := y; CalibrationPositionZCoordinate := z;\n\t\t\t\tP_VAL[1841] := x; P_VAL[1842] := y; P_VAL[1843] := z;\n\t\t\t\tP_DIRTY[1841] := TRUE; P_DIRTY[1842] := TRUE; P_DIRTY[1843] := TRUE;\n\t\t\t6:\n\t\t\t\tS1XOffset := x; S1YOffset := y; S1ZOffset := z;\n\t\t\t\tP_VAL[1845] := x; P_VAL[1846] := y; P_VAL[1847] := z;\n\t\t\t\tP_DIRTY[1845] := TRUE; P_DIRTY[1846] := TRUE; P_DIRTY[1847] := TRUE;\n\t\t\t7:\n\t\t\t\tS2XOffset := x; S2YOffset := y; S2ZOffset := z;\n\t\t\t\tP_VAL[1848] := x; P_VAL[1849] := y; P_VAL[1850] := z;\n\t\t\t\tP_DIRTY[1848] := TRUE; P_DIRTY[1849] := TRUE; P_DIRTY[1850] := TRUE;\n\t\t\t8:\n\t\t\t\tHomePositionXCoordinate := x; HomePositionYCoordinate := y;\n\t\t\t\tP_VAL[1816] := x; P_VAL[1817] := y;\n\t\t\t\tP_DIRTY[1816] := TRUE; P_DIRTY[1817] := TRUE;\n\t\t\t9:\n\t\t\t\tFlowRegulationPositionZCoordinate := z;\n\t\t\t\tP_VAL[1815] := z;\n\t\t\t\tP_DIRTY[1815] := TRUE;\n\t\tELSE\n\t\t\tres := 4;\n\t\tEND_CASE;\n\tEND_IF;\n\tDevTeachX := x;\n\tDevTeachY := y;\n\tDevTeachZ := z;\n\tDevTeachResult := res;\n\tDevTeachAck := last_teach;\nEND_IF;"
+   },
+   "documentation": ""
+  },
+  {
+   "name": "NCL_CATALOG",
+   "pouType": "program",
+   "interface": {
+    "variables": [
+     {
+      "name": "NcCatalogSeq",
+      "class": "external",
+      "type": {
+       "definition": "base-type",
+       "value": "INT"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "NcProgCount",
+      "class": "external",
+      "type": {
+       "definition": "base-type",
+       "value": "INT"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "NcProgList",
+      "class": "external",
+      "type": {
+       "definition": "array",
+       "value": "ARRAY [0..99] OF INT",
+       "data": {
+        "baseType": {
+         "definition": "base-type",
+         "value": "INT"
+        },
+        "dimensions": [
+         {
+          "dimension": "0..99"
+         }
+        ]
+       }
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "NcProgQuery",
+      "class": "external",
+      "type": {
+       "definition": "base-type",
+       "value": "INT"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "NcVersionProg",
+      "class": "external",
+      "type": {
+       "definition": "base-type",
+       "value": "INT"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "NcVersionCount",
+      "class": "external",
+      "type": {
+       "definition": "base-type",
+       "value": "INT"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "NcVersionWords",
+      "class": "external",
+      "type": {
+       "definition": "array",
+       "value": "ARRAY [0..191] OF INT",
+       "data": {
+        "baseType": {
+         "definition": "base-type",
+         "value": "INT"
+        },
+        "dimensions": [
+         {
+          "dimension": "0..191"
+         }
+        ]
+       }
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "NcVersionActive",
+      "class": "external",
+      "type": {
+       "definition": "base-type",
+       "value": "INT"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "NcProgListed",
+      "class": "external",
+      "type": {
+       "definition": "array",
+       "value": "ARRAY [0..6] OF INT",
+       "data": {
+        "baseType": {
+         "definition": "base-type",
+         "value": "INT"
+        },
+        "dimensions": [
+         {
+          "dimension": "0..6"
+         }
+        ]
+       }
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "NcProgNames",
+      "class": "external",
+      "type": {
+       "definition": "array",
+       "value": "ARRAY [0..799] OF INT",
+       "data": {
+        "baseType": {
+         "definition": "base-type",
+         "value": "INT"
+        },
+        "dimensions": [
+         {
+          "dimension": "0..799"
+         }
+        ]
+       }
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "rcnc_cat",
+      "class": "local",
+      "type": {
+       "definition": "user-data-type",
+       "value": "RCNC_CATALOG"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     }
+    ]
+   },
+   "body": {
+    "language": "st",
+    "value": "(* robocnc's program catalogue for the HMI's program picker (PLC_PRG, every 500 ms). *)\n(* THE PROGRAM CATALOGUE: what robocnc holds and the init versions of the program the HMI\n   asks about, for the HMI's program picker (two times a second is plenty) *)\nrcnc_cat(QUERY_PROG := NcProgQuery);\nIF rcnc_cat.LINK_OK THEN\n\tNcCatalogSeq := rcnc_cat.SEQ;\n\tNcProgCount := rcnc_cat.COUNT;\n\tNcProgList := rcnc_cat.PROGS;\n\tNcVersionProg := rcnc_cat.VERSION_PROG;\n\tNcVersionCount := rcnc_cat.VERSION_COUNT;\n\tNcVersionWords := rcnc_cat.VERSION_WORDS;\n\tNcVersionActive := rcnc_cat.VERSION_ACTIVE;\n\tNcProgListed := rcnc_cat.LISTED;\n\tNcProgNames := rcnc_cat.NAMES;\nEND_IF;"
+   },
+   "documentation": ""
+  },
+  {
+   "name": "NCL_IN",
+   "pouType": "program",
+   "interface": {
+    "variables": [
+     {
+      "name": "PlcAxisPump",
+      "class": "external",
+      "type": {
+       "definition": "array",
+       "value": "ARRAY [0..15] OF BOOL",
+       "data": {
+        "baseType": {
+         "definition": "base-type",
+         "value": "BOOL"
+        },
+        "dimensions": [
+         {
+          "dimension": "0..15"
+         }
+        ]
+       }
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "PumpUnitDeg",
+      "class": "external",
+      "type": {
+       "definition": "base-type",
+       "value": "REAL"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "SecondZStageM450",
+      "class": "external",
+      "type": {
+       "definition": "base-type",
+       "value": "BOOL"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "M_M450_bit",
+      "class": "external",
+      "type": {
+       "definition": "base-type",
+       "value": "BOOL"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "m_m850_bit_",
+      "class": "external",
+      "type": {
+       "definition": "base-type",
+       "value": "BOOL"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "m_m850_part_",
+      "class": "external",
+      "type": {
+       "definition": "base-type",
+       "value": "BOOL"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "A_DispensingType",
+      "class": "external",
+      "type": {
+       "definition": "base-type",
+       "value": "INT"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "CncLinkOk",
+      "class": "external",
+      "type": {
+       "definition": "base-type",
+       "value": "BOOL"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "CurrentRow",
+      "class": "external",
+      "type": {
+       "definition": "base-type",
+       "value": "INT"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "MachineStatus",
+      "class": "external",
+      "type": {
+       "definition": "base-type",
+       "value": "INT"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "MessageUnknownMFunction",
+      "class": "external",
+      "type": {
+       "definition": "base-type",
+       "value": "BOOL"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "M_M0_bit",
+      "class": "external",
+      "type": {
+       "definition": "base-type",
+       "value": "BOOL"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "M_M100_bit",
+      "class": "external",
+      "type": {
+       "definition": "base-type",
+       "value": "BOOL"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "M_M101_bit",
+      "class": "external",
+      "type": {
+       "definition": "base-type",
+       "value": "BOOL"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "M_M1_bit",
+      "class": "external",
+      "type": {
+       "definition": "base-type",
+       "value": "BOOL"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "M_M200_bit",
+      "class": "external",
+      "type": {
+       "definition": "base-type",
+       "value": "BOOL"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "M_M201_bit",
+      "class": "external",
+      "type": {
+       "definition": "base-type",
+       "value": "BOOL"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "M_M250_bit",
+      "class": "external",
+      "type": {
+       "definition": "base-type",
+       "value": "BOOL"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "M_M300_bit",
+      "class": "external",
+      "type": {
+       "definition": "base-type",
+       "value": "BOOL"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "M_M301_bit",
+      "class": "external",
+      "type": {
+       "definition": "base-type",
+       "value": "BOOL"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "M_M30_bit",
+      "class": "external",
+      "type": {
+       "definition": "base-type",
+       "value": "BOOL"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "M_M400_bit",
+      "class": "external",
+      "type": {
+       "definition": "base-type",
+       "value": "BOOL"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "M_M401_bit",
+      "class": "external",
+      "type": {
+       "definition": "base-type",
+       "value": "BOOL"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "M_M500_bit",
+      "class": "external",
+      "type": {
+       "definition": "base-type",
+       "value": "BOOL"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "M_M850_bit",
+      "class": "external",
+      "type": {
+       "definition": "base-type",
+       "value": "BOOL"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "M_M851_bit",
+      "class": "external",
+      "type": {
+       "definition": "base-type",
+       "value": "BOOL"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "M_M950_bit",
+      "class": "external",
+      "type": {
+       "definition": "base-type",
+       "value": "BOOL"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "M_M999_bit",
+      "class": "external",
+      "type": {
+       "definition": "base-type",
+       "value": "BOOL"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "NcAxisMovingW",
+      "class": "external",
+      "type": {
+       "definition": "base-type",
+       "value": "INT"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "NcEnabledMask",
+      "class": "external",
+      "type": {
+       "definition": "base-type",
+       "value": "INT"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "NcFaultMask",
+      "class": "external",
+      "type": {
+       "definition": "base-type",
+       "value": "INT"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "NcHomedMask",
+      "class": "external",
+      "type": {
+       "definition": "base-type",
+       "value": "INT"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "NcHomingActiveW",
+      "class": "external",
+      "type": {
+       "definition": "base-type",
+       "value": "INT"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "NcProgramRunning",
+      "class": "external",
+      "type": {
+       "definition": "base-type",
+       "value": "BOOL"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "NcProgStoppedB",
+      "class": "external",
+      "type": {
+       "definition": "base-type",
+       "value": "BOOL"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "NcReady",
+      "class": "external",
+      "type": {
+       "definition": "base-type",
+       "value": "BOOL"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "NcTargetReachedW",
+      "class": "external",
+      "type": {
+       "definition": "base-type",
+       "value": "INT"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "PlcAxisJog",
+      "class": "external",
+      "type": {
+       "definition": "array",
+       "value": "ARRAY [0..15] OF INT",
+       "data": {
+        "baseType": {
+         "definition": "base-type",
+         "value": "INT"
+        },
+        "dimensions": [
+         {
+          "dimension": "0..15"
+         }
+        ]
+       }
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "PlcAxisMapped",
+      "class": "external",
+      "type": {
+       "definition": "array",
+       "value": "ARRAY [0..15] OF INT",
+       "data": {
+        "baseType": {
+         "definition": "base-type",
+         "value": "INT"
+        },
+        "dimensions": [
+         {
+          "dimension": "0..15"
+         }
+        ]
+       }
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "PumpHomeBusy",
+      "class": "external",
+      "type": {
+       "definition": "array",
+       "value": "ARRAY [0..15] OF BOOL",
+       "data": {
+        "baseType": {
+         "definition": "base-type",
+         "value": "BOOL"
+        },
+        "dimensions": [
+         {
+          "dimension": "0..15"
+         }
+        ]
+       }
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "ProgramRunningNum",
+      "class": "external",
+      "type": {
+       "definition": "base-type",
+       "value": "INT"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "P_DIRTY",
+      "class": "external",
+      "type": {
+       "definition": "array",
+       "value": "ARRAY [0..2047] OF BOOL",
+       "data": {
+        "baseType": {
+         "definition": "base-type",
+         "value": "BOOL"
+        },
+        "dimensions": [
+         {
+          "dimension": "0..2047"
+         }
+        ]
+       }
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "P_VAL",
+      "class": "external",
+      "type": {
+       "definition": "array",
+       "value": "ARRAY [0..2047] OF REAL",
+       "data": {
+        "baseType": {
+         "definition": "base-type",
+         "value": "REAL"
+        },
+        "dimensions": [
+         {
+          "dimension": "0..2047"
+         }
+        ]
+       }
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "SecondZStageInstalled",
+      "class": "external",
+      "type": {
+       "definition": "base-type",
+       "value": "BOOL"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "SimulationActive",
+      "class": "external",
+      "type": {
+       "definition": "base-type",
+       "value": "BOOL"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "SimulationSoftButton",
+      "class": "external",
+      "type": {
+       "definition": "base-type",
+       "value": "BOOL"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "SecondZStageLowerLimit",
+      "class": "external",
+      "type": {
+       "definition": "base-type",
+       "value": "BOOL"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "SecondZStageUpperLimit",
+      "class": "external",
+      "type": {
+       "definition": "base-type",
+       "value": "BOOL"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "ToolLenght",
+      "class": "external",
+      "type": {
+       "definition": "array",
+       "value": "ARRAY [1..4] OF REAL",
+       "data": {
+        "baseType": {
+         "definition": "base-type",
+         "value": "REAL"
+        },
+        "dimensions": [
+         {
+          "dimension": "1..4"
+         }
+        ]
+       }
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "HmiToolX",
+      "class": "external",
+      "type": {
+       "definition": "base-type",
+       "value": "REAL"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "HmiToolY",
+      "class": "external",
+      "type": {
+       "definition": "base-type",
+       "value": "REAL"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "HmiToolZ",
+      "class": "external",
+      "type": {
+       "definition": "base-type",
+       "value": "REAL"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "HmiToolNo",
+      "class": "external",
+      "type": {
+       "definition": "base-type",
+       "value": "INT"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "NclPumpZero",
+      "class": "external",
+      "type": {
+       "definition": "array",
+       "value": "ARRAY [0..15] OF REAL",
+       "data": {
+        "baseType": {
+         "definition": "base-type",
+         "value": "REAL"
+        },
+        "dimensions": [
+         {
+          "dimension": "0..15"
+         }
+        ]
+       }
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "NclPumpPos",
+      "class": "external",
+      "type": {
+       "definition": "array",
+       "value": "ARRAY [0..15] OF REAL",
+       "data": {
+        "baseType": {
+         "definition": "base-type",
+         "value": "REAL"
+        },
+        "dimensions": [
+         {
+          "dimension": "0..15"
+         }
+        ]
+       }
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "NclLastCmd",
+      "class": "external",
+      "type": {
+       "definition": "array",
+       "value": "ARRAY [0..15] OF INT",
+       "data": {
+        "baseType": {
+         "definition": "base-type",
+         "value": "INT"
+        },
+        "dimensions": [
+         {
+          "dimension": "0..15"
+         }
+        ]
+       }
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "NclMtTarget",
+      "class": "external",
+      "type": {
+       "definition": "array",
+       "value": "ARRAY [0..15] OF REAL",
+       "data": {
+        "baseType": {
+         "definition": "base-type",
+         "value": "REAL"
+        },
+        "dimensions": [
+         {
+          "dimension": "0..15"
+         }
+        ]
+       }
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "NclMtSeenBusy",
+      "class": "external",
+      "type": {
+       "definition": "array",
+       "value": "ARRAY [0..15] OF BOOL",
+       "data": {
+        "baseType": {
+         "definition": "base-type",
+         "value": "BOOL"
+        },
+        "dimensions": [
+         {
+          "dimension": "0..15"
+         }
+        ]
+       }
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "NclMtArrived",
+      "class": "external",
+      "type": {
+       "definition": "array",
+       "value": "ARRAY [0..15] OF BOOL",
+       "data": {
+        "baseType": {
+         "definition": "base-type",
+         "value": "BOOL"
+        },
+        "dimensions": [
+         {
+          "dimension": "0..15"
+         }
+        ]
+       }
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "NclMtSince",
+      "class": "external",
+      "type": {
+       "definition": "array",
+       "value": "ARRAY [0..15] OF TIME",
+       "data": {
+        "baseType": {
+         "definition": "base-type",
+         "value": "TIME"
+        },
+        "dimensions": [
+         {
+          "dimension": "0..15"
+         }
+        ]
+       }
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "NclClock",
+      "class": "external",
+      "type": {
+       "definition": "base-type",
+       "value": "TIME"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "rcnc_conn",
+      "class": "local",
+      "type": {
+       "definition": "user-data-type",
+       "value": "RCNC_CONNECT"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "rcnc_sync",
+      "class": "local",
+      "type": {
+       "definition": "user-data-type",
+       "value": "RCNC_NC_SYNC"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "m_disp",
+      "class": "local",
+      "type": {
+       "definition": "user-data-type",
+       "value": "M_DISPATCH"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "r_m850_part",
+      "class": "local",
+      "type": {
+       "definition": "user-data-type",
+       "value": "R_TRIG"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "m850_is_part",
+      "class": "local",
+      "type": {
+       "definition": "base-type",
+       "value": "BOOL"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "mr_stage",
+      "class": "local",
+      "type": {
+       "definition": "user-data-type",
+       "value": "MRESET"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "i",
+      "class": "local",
+      "type": {
+       "definition": "base-type",
+       "value": "INT"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "wp_conn",
+      "class": "local",
+      "type": {
+       "definition": "user-data-type",
+       "value": "WRITE_PARAM_INT"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "conn_req_done",
+      "class": "local",
+      "type": {
+       "definition": "base-type",
+       "value": "BOOL"
+      },
+      "location": "",
+      "initialValue": "FALSE",
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "ax_pos",
+      "class": "local",
+      "type": {
+       "definition": "base-type",
+       "value": "REAL"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "wp_tool",
+      "class": "local",
+      "type": {
+       "definition": "user-data-type",
+       "value": "WRITE_PARAM_REAL"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "wp_toolsel",
+      "class": "local",
+      "type": {
+       "definition": "user-data-type",
+       "value": "WRITE_PARAM_INT"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "mt_clock",
+      "class": "local",
+      "type": {
+       "definition": "user-data-type",
+       "value": "TON"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "free-running stopwatch: mt_clock.ET is \"now\"",
+      "debug": false
+     }
+    ]
+   },
+   "body": {
+    "language": "st",
+    "value": "(* ROBOCNC -> PLC, first in the scan (PLC_PRG): the link, the tool, robocnc's state, the head and PLC-axis positions, the parameters back, simulation, the M-codes. *)\n(* ================= SYNC-IN : one consolidated RoboCNC read ============== *)\nrcnc_conn();\nrcnc_sync();\n(* restarts itself every 20 days; a wait that spans the restart just ends early *)\nmt_clock(IN := NOT mt_clock.Q, PT := T#20d);\nNclClock := mt_clock.ET;\nCncLinkOk := rcnc_sync.LINK_OK;\n\n(* drive_connect=manual (cfg/system.json): the fieldbus stays DOWN until a\n   client raises DRIVE_CONNECT_REQ (2057). RoboCNC-native bring-up: raise it\n   once per link-up; a robocnc restart drops the link and re-arms this. *)\nIF CncLinkOk AND NOT conn_req_done THEN\n\twp_conn(ADDR := 2057, VALUE := 1);\n\tIF wp_conn.DONE THEN conn_req_done := TRUE; END_IF;\nEND_IF;\nIF NOT CncLinkOk THEN conn_req_done := FALSE; END_IF;\n\n(* THE TOOL: T1 of robocnc's tool table (robocnc 1.2.0, holding 2250 active, 2252.. T1 X/Y/Z) is\n   the mixing head of the dispensing type, and it is the active tool -- what the original's\n   SINGLEBLOCK('G93 Z=P1710 T1') did. Written whenever robocnc reports another tool, so a new\n   dispensing type, a fresh table and a robocnc restart all get it; robocnc applies it between\n   moves, and the programs no longer carry the G93 line. *)\nIF CncLinkOk AND (rcnc_sync.TOOL_NO <> 1 OR rcnc_sync.TOOL_X <> 0.0 OR rcnc_sync.TOOL_Y <> 0.0\n                  OR rcnc_sync.TOOL_Z <> ToolLenght[A_DispensingType]) THEN\n\twp_tool(ADDR := 2252, VALUE := 0.0);\n\twp_tool(ADDR := 2254, VALUE := 0.0);\n\twp_tool(ADDR := 2256, VALUE := ToolLenght[A_DispensingType]);\n\twp_toolsel(ADDR := 2250, VALUE := 1);\nEND_IF;\nMachineStatus := rcnc_sync.MACHINE_STATUS;\nNcProgramRunning := rcnc_sync.PROG_RUNNING;\nNcProgStoppedB := NOT rcnc_sync.PROG_RUNNING;\nNcAxisMovingW := SEL(rcnc_sync.MOTION_ACTIVE, 0, 1);\nNcTargetReachedW := rcnc_sync.DONE_MASK;\nNcHomedMask := rcnc_sync.HOMED_MASK;\nNcEnabledMask := rcnc_sync.ENABLED_MASK;\nNcFaultMask := rcnc_sync.FAULT_MASK;\nNcHomingActiveW := 0; (* RoboCNC homing is EtherCAT-native; exposed per-axis in\n                         AXES_STATUS only while running - not needed here *)\nNcReady := (MachineStatus >= 2) AND (MachineStatus <= 11) AND CncLinkOk;\nCurrentRow := rcnc_sync.CURRENT_ROW;\nProgramRunningNum := rcnc_sync.PROG_NO;\n\n(* NC actual positions into the P-field mirror (Eckelmann PF convention).\n   AXIS MAP (bench-config! see PORT_LOG): 0=X 1=Y 2=Z 3..6 = dosing pumps /\n   shuttle (vom_nc.mk: C,U,V,W). *)\n(* The TIP position (axis - the NC's active tool), as the Eckelmann reported it: the\n   machine logic compares these with tip heights (IN_POSITION, SHUTTLE_TABLE). *)\nP_VAL[16] := rcnc_sync.TIP_X;     (* X *)\nP_VAL[17] := rcnc_sync.TIP_Y;     (* Y *)\nP_VAL[18] := rcnc_sync.TIP_Z;     (* Z *)\nP_VAL[0]  := rcnc_sync.TIP_X;\nP_VAL[1]  := rcnc_sync.TIP_Y;\nP_VAL[2]  := rcnc_sync.TIP_Z;     (* used by SHUTTLE_TABLE *)\n(* the active tool, for the panel (HMI_POSITIONS) *)\nHmiToolX := rcnc_sync.TOOL_X;\nHmiToolY := rcnc_sync.TOOL_Y;\nHmiToolZ := rcnc_sync.TOOL_Z;\nHmiToolNo := rcnc_sync.TOOL_NO;\n(* PLC-axis actual positions, the original contract: P(16+i) = PLC axis i (P19 B1, P20 A1,\n   P21 B2 / in-line table, P22 A3, P23 A2, P24 side-by-side table). Read through PlcAxisMapped,\n   like the commands: a fixed axis number per pump gave A2 the position of B1's pump on\n   one machine. Relative to the zero the last pump reset (jog 102) took. *)\nFOR i := 3 TO 8 DO\n\tIF PlcAxisMapped[i] >= 0 THEN\n\t\tCASE PlcAxisMapped[i] OF\n\t\t\t0: ax_pos := rcnc_sync.POS_AX0;\n\t\t\t1: ax_pos := rcnc_sync.POS_AX1;\n\t\t\t2: ax_pos := rcnc_sync.POS_AX2;\n\t\t\t3: ax_pos := rcnc_sync.POS_AX3;\n\t\t\t4: ax_pos := rcnc_sync.POS_AX4;\n\t\t\t5: ax_pos := rcnc_sync.POS_AX5;\n\t\t\t6: ax_pos := rcnc_sync.POS_AX6;\n\t\tELSE\n\t\t\tax_pos := 0.0;\n\t\tEND_CASE;\n\t\t(* A DOSING PUMP (PlcAxisPump) comes back in robocnc's unit and the PLC counts pump degrees:\n\t\t   x PumpUnitDeg (the project's setting: 1.0 with the pumps set up in degrees on robocnc;\n\t\t   360.0 in full turns). A wrong factor puts the pump zero that many times too far\n\t\t   out, and every \"go to target\" runs on (2026-11-23). *)\n\t\tIF PlcAxisPump[i] THEN ax_pos := ax_pos * PumpUnitDeg; END_IF;\n\t\tNclPumpPos[i] := ax_pos;\n\t\tIF PumpHomeBusy[i] THEN NclPumpZero[i] := ax_pos; END_IF;   (* PUMP_HOME: the count starts again *)\n\t\tP_VAL[16 + i] := ax_pos - NclPumpZero[i];\n\t\t(* ON ARRIVAL, THE TARGET EXACTLY. The Eckelmann NC reported a PLC axis that had finished its\n\t\t   \"go to target\" (jog 110) at the commanded position, and CALIBRATION ends a PMS calibration\n\t\t   on that equality. robocnc's position comes back MEASURED -- a drive following its profile\n\t\t   settles a few degrees either side of the end, the bench's simulated axis too -- through\n\t\t   turns and the pump reset's zero, and never equals the REAL target. So the arrival is\n\t\t   robocnc's own: the move it was given has run -- its done bit dropped after the command and\n\t\t   came back, or, for a move with nowhere to go, has stood for 300 ms (a timer, not a scan count,\n\t\t   so it means the same at any task interval), well past\n\t\t   the moment robocnc takes a request and publishes it -- and from then on the PLC sees the\n\t\t   target, as it did. *)\n\t\tIF PlcAxisJog[i] = 110 AND (NclLastCmd[i] = 101 OR NclLastCmd[i] = 100) THEN\n\t\t\tIF NOT GETBIT(NcTargetReachedW, PlcAxisMapped[i]) THEN\n\t\t\t\tNclMtSeenBusy[i] := TRUE;\n\t\t\tELSIF NclMtSeenBusy[i] OR (mt_clock.ET - NclMtSince[i] >= T#300ms) OR (mt_clock.ET < NclMtSince[i]) THEN\n\t\t\t\tNclMtArrived[i] := TRUE;\n\t\t\tEND_IF;\n\t\t\tIF NclMtArrived[i] THEN P_VAL[16 + i] := NclMtTarget[i]; END_IF;\n\t\tEND_IF;\n\tEND_IF;\nEND_FOR;\n\n(* DIN-handshake P-values (written by the running .din via G21/:P=) *)\nP_VAL[1700] := rcnc_sync.P1700;\nP_VAL[1703] := rcnc_sync.P1703;\nP_VAL[1705] := rcnc_sync.P1705;\n(* Writable parameters come back from robocnc every scan, but a value this PLC wrote is\n   flushed at most 4 per scan in address order: copying robocnc's value over a pending one\n   sent the OLD value back (P2047 kept simulation on after it was switched off). *)\nIF NOT P_DIRTY[1710] THEN P_VAL[1710] := rcnc_sync.P1710; END_IF;\nIF NOT P_DIRTY[1835] THEN P_VAL[1835] := rcnc_sync.P1835; END_IF;\nIF NOT P_DIRTY[1837] THEN P_VAL[1837] := rcnc_sync.P1837; END_IF;\nIF NOT P_DIRTY[2029] THEN P_VAL[2029] := rcnc_sync.P2029; END_IF;\nIF NOT P_DIRTY[2044] THEN P_VAL[2044] := rcnc_sync.P2044; END_IF;\nIF NOT P_DIRTY[2046] THEN P_VAL[2046] := rcnc_sync.P2046; END_IF;\nIF NOT P_DIRTY[2047] THEN P_VAL[2047] := rcnc_sync.P2047; END_IF;\n(* the easy-programming flow rate: robocnc's P1702 is taken only from a running program that set\n   P1703 = 1, and never over a P1702 this PLC has still to send *)\nIF NcProgramRunning AND rcnc_sync.P1703 = 1.0 AND NOT P_DIRTY[1702] THEN\n\tP_VAL[1702] := rcnc_sync.P1702;\nEND_IF;\n(* SIMULATION -- the original plc_keys_fb, dropped with the Eckelmann softkeys and with it the\n   only writer of SimulationActive: the HMI's Start/Stop Simulation is a level, followed here\n   while no program runs (the original refused the change during a run too). P2047 tells the\n   .din cycles; DISPENSING, CALIBRATION and M_CODES skip injectors, pumps and cleaning. *)\nIF NOT NcProgramRunning AND SimulationActive <> SimulationSoftButton THEN\n\tSimulationActive := SimulationSoftButton;\n\tP_VAL[2047] := SEL(SimulationActive, 0.0, 1.0); P_DIRTY[2047] := TRUE;\nEND_IF;\n(* ...and HELD there: robocnc's copy is put back whenever it differs (a restarted robocnc, or\n   anything else that wrote it), and a PLC restart that happens to match the button still gets\n   written. No .init sets P2047: the PLC owns it, and an .init would win over the PLC. *)\nIF CncLinkOk AND conn_req_done AND NOT P_DIRTY[2047]\n   AND rcnc_sync.P2047 <> SEL(SimulationActive, 0.0, 1.0) THEN\n\tP_VAL[2047] := SEL(SimulationActive, 0.0, 1.0); P_DIRTY[2047] := TRUE;\nEND_IF;\n\n(* M-code dispatch: coil scan + ack replaces M_BEARBEITUNG_FB / H_BEARBEITUNG_FB\n   (H-functions: only empty H10 existed - dropped). Bits stay TRUE for the\n   M_CODES / SHUTTLE_TABLE sequencers, exactly like the original CASE. *)\n(* A machine without the pneumatic second Z stage (its valves and limit\n   switches not installed) must not hold M450/M500 for switches that never close:\n   there they are acknowledged at once, as the original did. *)\nm_disp(HOLD450 := SecondZStageInstalled, HOLD500 := SecondZStageInstalled);\nIF m_disp.M0 THEN M_M0_bit := TRUE; END_IF;\nIF m_disp.M1 THEN M_M1_bit := TRUE; END_IF;\nIF m_disp.M30 THEN M_M30_bit := TRUE; END_IF;\nIF m_disp.M100 THEN M_M100_bit := TRUE; END_IF;\nIF m_disp.M101 THEN M_M101_bit := TRUE; END_IF;\nIF m_disp.M200 THEN M_M200_bit := TRUE; END_IF;\nIF m_disp.M201 THEN M_M201_bit := TRUE; END_IF;\nIF m_disp.M250 THEN M_M250_bit := TRUE; END_IF;\nIF m_disp.M300 THEN M_M300_bit := TRUE; END_IF;\nIF m_disp.M301 THEN M_M301_bit := TRUE; END_IF;\nIF m_disp.M400 THEN M_M400_bit := TRUE; END_IF;\nIF m_disp.M401 THEN M_M401_bit := TRUE; END_IF;\n(* M450 (second Z stage up) only where the machine has it (SecondZStageM450, the project's setting):\n   a contahmi.pro without 450 in M_BEARBEITUNG moves its stage with M500 only (down) *)\nIF m_disp.M450 AND SecondZStageM450 THEN M_M450_bit := TRUE; END_IF;\nIF m_disp.M500 THEN M_M500_bit := TRUE; END_IF;\nIF m_disp.M850 THEN M_M850_bit := TRUE; END_IF;\n(* PORT: one count per dispense. MAINTENANCE counts m_m850_bit_ -- the production counter and the\n   total (manual 7.1), the mixing-head and anti-drip operations (7.10, 9.1) -- but nothing in the\n   original project writes it, so the Eckelmann side must have. robocnc's M850 coil is high for\n   the M-code's few scans and low between parts: one rising edge per M850, as the counters need. *)\nm_m850_bit_ := m_disp.M850;\n(* PORT: a PART pour is an M850 from a production program. The block being executed tells which\n   program it belongs to (rcnc_sync.PROG_NO, the called subprogram's number inside one), so the\n   utility programs' pours -- 8051 cleaning, 8052 manual dispensing, 8053 maintenance, 8054 flow\n   regulation, which every production program calls -- are not parts. Decided when M850 rises and\n   held while it is high, so a program change during the pour cannot add a count. MAINTENANCE's\n   production counter counts this; the total, mixing-head and anti-drip counters count every pour. *)\nr_m850_part(CLK := m_disp.M850);\nIF r_m850_part.Q THEN\n    m850_is_part := NOT (rcnc_sync.PROG_NO >= 8051 AND rcnc_sync.PROG_NO <= 8054);\nEND_IF;\nm_m850_part_ := m_disp.M850 AND m850_is_part;\nIF m_disp.M851 THEN M_M851_bit := TRUE; END_IF;\nIF m_disp.M950 THEN M_M950_bit := TRUE; END_IF;\nIF m_disp.M999 THEN M_M999_bit := TRUE; END_IF;\n(* second-Z-stage ack on limit switch = the G152 replacement: the .din's\n   M450/M500 block until the stage is physically there (only when\n   SecondZStageInstalled; otherwise m_disp has acknowledged them already) *)\nIF m_disp.M450 AND SecondZStageUpperLimit THEN mr_stage(N := 450); END_IF;\nIF m_disp.M500 AND SecondZStageLowerLimit THEN mr_stage(N := 500); END_IF;\n\nIF m_disp.UNKNOWN_M <> 0 THEN\n\tMessageUnknownMFunction := TRUE; (* original raised NC error 303 *)\nEND_IF;"
+   },
+   "documentation": ""
+  },
+  {
+   "name": "NCL_OUT",
+   "pouType": "program",
+   "interface": {
+    "variables": [
+     {
+      "name": "PlcAxisPump",
+      "class": "external",
+      "type": {
+       "definition": "array",
+       "value": "ARRAY [0..15] OF BOOL",
+       "data": {
+        "baseType": {
+         "definition": "base-type",
+         "value": "BOOL"
+        },
+        "dimensions": [
+         {
+          "dimension": "0..15"
+         }
+        ]
+       }
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "PumpUnitDeg",
+      "class": "external",
+      "type": {
+       "definition": "base-type",
+       "value": "REAL"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "CncLinkOk",
+      "class": "external",
+      "type": {
+       "definition": "base-type",
+       "value": "BOOL"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "DriveEnableReq",
+      "class": "external",
+      "type": {
+       "definition": "base-type",
+       "value": "BOOL"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "EnableRequiredMask",
+      "class": "external",
+      "type": {
+       "definition": "base-type",
+       "value": "INT"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "PlcAxisAcc",
+      "class": "external",
+      "type": {
+       "definition": "array",
+       "value": "ARRAY [0..15] OF REAL",
+       "data": {
+        "baseType": {
+         "definition": "base-type",
+         "value": "REAL"
+        },
+        "dimensions": [
+         {
+          "dimension": "0..15"
+         }
+        ]
+       }
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "PlcAxisJog",
+      "class": "external",
+      "type": {
+       "definition": "array",
+       "value": "ARRAY [0..15] OF INT",
+       "data": {
+        "baseType": {
+         "definition": "base-type",
+         "value": "INT"
+        },
+        "dimensions": [
+         {
+          "dimension": "0..15"
+         }
+        ]
+       }
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "PlcAxisMapped",
+      "class": "external",
+      "type": {
+       "definition": "array",
+       "value": "ARRAY [0..15] OF INT",
+       "data": {
+        "baseType": {
+         "definition": "base-type",
+         "value": "INT"
+        },
+        "dimensions": [
+         {
+          "dimension": "0..15"
+         }
+        ]
+       }
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "PumpHomeBusy",
+      "class": "external",
+      "type": {
+       "definition": "array",
+       "value": "ARRAY [0..15] OF BOOL",
+       "data": {
+        "baseType": {
+         "definition": "base-type",
+         "value": "BOOL"
+        },
+        "dimensions": [
+         {
+          "dimension": "0..15"
+         }
+        ]
+       }
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "PlcAxisSpeed",
+      "class": "external",
+      "type": {
+       "definition": "array",
+       "value": "ARRAY [0..15] OF REAL",
+       "data": {
+        "baseType": {
+         "definition": "base-type",
+         "value": "REAL"
+        },
+        "dimensions": [
+         {
+          "dimension": "0..15"
+         }
+        ]
+       }
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "P_DIRTY",
+      "class": "external",
+      "type": {
+       "definition": "array",
+       "value": "ARRAY [0..2047] OF BOOL",
+       "data": {
+        "baseType": {
+         "definition": "base-type",
+         "value": "BOOL"
+        },
+        "dimensions": [
+         {
+          "dimension": "0..2047"
+         }
+        ]
+       }
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "P_VAL",
+      "class": "external",
+      "type": {
+       "definition": "array",
+       "value": "ARRAY [0..2047] OF REAL",
+       "data": {
+        "baseType": {
+         "definition": "base-type",
+         "value": "REAL"
+        },
+        "dimensions": [
+         {
+          "dimension": "0..2047"
+         }
+        ]
+       }
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "SimulationActive",
+      "class": "external",
+      "type": {
+       "definition": "base-type",
+       "value": "BOOL"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "p_owned",
+      "class": "external",
+      "type": {
+       "definition": "array",
+       "value": "ARRAY[1024..2047] OF BOOL",
+       "data": {
+        "baseType": {
+         "definition": "base-type",
+         "value": "BOOL"
+        },
+        "dimensions": [
+         {
+          "dimension": "1024..2047"
+         }
+        ]
+       }
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "seed_done",
+      "class": "external",
+      "type": {
+       "definition": "base-type",
+       "value": "BOOL"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "NclPumpZero",
+      "class": "external",
+      "type": {
+       "definition": "array",
+       "value": "ARRAY [0..15] OF REAL",
+       "data": {
+        "baseType": {
+         "definition": "base-type",
+         "value": "REAL"
+        },
+        "dimensions": [
+         {
+          "dimension": "0..15"
+         }
+        ]
+       }
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "NclPumpPos",
+      "class": "external",
+      "type": {
+       "definition": "array",
+       "value": "ARRAY [0..15] OF REAL",
+       "data": {
+        "baseType": {
+         "definition": "base-type",
+         "value": "REAL"
+        },
+        "dimensions": [
+         {
+          "dimension": "0..15"
+         }
+        ]
+       }
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "NclLastCmd",
+      "class": "external",
+      "type": {
+       "definition": "array",
+       "value": "ARRAY [0..15] OF INT",
+       "data": {
+        "baseType": {
+         "definition": "base-type",
+         "value": "INT"
+        },
+        "dimensions": [
+         {
+          "dimension": "0..15"
+         }
+        ]
+       }
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "NclMtTarget",
+      "class": "external",
+      "type": {
+       "definition": "array",
+       "value": "ARRAY [0..15] OF REAL",
+       "data": {
+        "baseType": {
+         "definition": "base-type",
+         "value": "REAL"
+        },
+        "dimensions": [
+         {
+          "dimension": "0..15"
+         }
+        ]
+       }
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "NclMtSeenBusy",
+      "class": "external",
+      "type": {
+       "definition": "array",
+       "value": "ARRAY [0..15] OF BOOL",
+       "data": {
+        "baseType": {
+         "definition": "base-type",
+         "value": "BOOL"
+        },
+        "dimensions": [
+         {
+          "dimension": "0..15"
+         }
+        ]
+       }
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "NclMtArrived",
+      "class": "external",
+      "type": {
+       "definition": "array",
+       "value": "ARRAY [0..15] OF BOOL",
+       "data": {
+        "baseType": {
+         "definition": "base-type",
+         "value": "BOOL"
+        },
+        "dimensions": [
+         {
+          "dimension": "0..15"
+         }
+        ]
+       }
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "NclMtSince",
+      "class": "external",
+      "type": {
+       "definition": "array",
+       "value": "ARRAY [0..15] OF TIME",
+       "data": {
+        "baseType": {
+         "definition": "base-type",
+         "value": "TIME"
+        },
+        "dimensions": [
+         {
+          "dimension": "0..15"
+         }
+        ]
+       }
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "NclCmdPending",
+      "class": "external",
+      "type": {
+       "definition": "array",
+       "value": "ARRAY [0..15] OF BOOL",
+       "data": {
+        "baseType": {
+         "definition": "base-type",
+         "value": "BOOL"
+        },
+        "dimensions": [
+         {
+          "dimension": "0..15"
+         }
+        ]
+       }
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "NclStopCode",
+      "class": "external",
+      "type": {
+       "definition": "base-type",
+       "value": "INT"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "NclClock",
+      "class": "external",
+      "type": {
+       "definition": "base-type",
+       "value": "TIME"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "wp_flush",
+      "class": "local",
+      "type": {
+       "definition": "user-data-type",
+       "value": "WRITE_PARAM_REAL"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "wp_mt",
+      "class": "local",
+      "type": {
+       "definition": "user-data-type",
+       "value": "WRITE_PARAM_REAL"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "ax_cmd",
+      "class": "local",
+      "type": {
+       "definition": "user-data-type",
+       "value": "RCNC_AXIS_CMD"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "i",
+      "class": "local",
+      "type": {
+       "definition": "base-type",
+       "value": "INT"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "flushed",
+      "class": "local",
+      "type": {
+       "definition": "base-type",
+       "value": "INT"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "wp_seed",
+      "class": "local",
+      "type": {
+       "definition": "user-data-type",
+       "value": "WRITE_PARAM_INT"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "mt_cmd",
+      "class": "local",
+      "type": {
+       "definition": "base-type",
+       "value": "INT"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "u_pos",
+      "class": "local",
+      "type": {
+       "definition": "base-type",
+       "value": "REAL"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "u_vel",
+      "class": "local",
+      "type": {
+       "definition": "base-type",
+       "value": "REAL"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "run_dist",
+      "class": "local",
+      "type": {
+       "definition": "base-type",
+       "value": "REAL"
+      },
+      "location": "",
+      "initialValue": "0.0",
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "link_was_ok",
+      "class": "local",
+      "type": {
+       "definition": "base-type",
+       "value": "BOOL"
+      },
+      "location": "",
+      "initialValue": "FALSE",
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "jog_last",
+      "class": "local",
+      "type": {
+       "definition": "array",
+       "value": "ARRAY[0..15] OF INT",
+       "data": {
+        "baseType": {
+         "definition": "base-type",
+         "value": "INT"
+        },
+        "dimensions": [
+         {
+          "dimension": "0..15"
+         }
+        ]
+       }
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "enable_req_last",
+      "class": "local",
+      "type": {
+       "definition": "base-type",
+       "value": "BOOL"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     }
+    ]
+   },
+   "body": {
+    "language": "st",
+    "value": "(* PLC -> ROBOCNC, last in the scan: enable / disable / stop, the PLC axes (pumps), the parameters this PLC wrote. *)\n(* ================= SYNC-OUT : flush intents to RoboCNC ================== *)\n(* drive enable edge -> axis commands (10 enable / 99 disable) for the\n   machine axis set *)\nIF DriveEnableReq <> enable_req_last THEN\n\tenable_req_last := DriveEnableReq;\n\tIF DriveEnableReq THEN NclStopCode := 99; END_IF;   (* a later plain disable (Ready) is a 99 *)\n\tFOR i := 0 TO 6 DO\n\t\tIF GETBIT(EnableRequiredMask, i) THEN\n\t\t\tNclCmdPending[i] := TRUE;\n\t\tEND_IF;\n\tEND_FOR;\n\t(* ...and the PLC axes (3..7: the dosing pumps), which are not in EnableRequiredMask: robocnc\n\t   runs a motion task only on an enabled axis, so a pump left disabled never turned. *)\n\tFOR i := 3 TO 7 DO\n\t\tIF PlcAxisMapped[i] >= 0 THEN\n\t\t\tNclCmdPending[PlcAxisMapped[i]] := TRUE;\n\t\t\tNclLastCmd[i] := SEL(DriveEnableReq, 99, 10);\n\t\tEND_IF;\n\tEND_FOR;\nEND_IF;\n(* SENT UNTIL ROBOCNC HAS IT. The command used to go out once, on the edge, and a write that\n   failed (the link still coming back after a robocnc restart, robocnc busy in its INIT) was\n   lost: the PLC then waited for drives nobody had asked for, and no homing followed. Each axis'\n   command is written again every scan until the write is answered. *)\nFOR i := 0 TO 15 DO\n\tIF NclCmdPending[i] THEN\n\t\tax_cmd(ID := i, CMD := SEL(enable_req_last, NclStopCode, 10));\n\t\tIF ax_cmd.DONE THEN NclCmdPending[i] := FALSE; END_IF;\n\tEND_IF;\nEND_FOR;\n\n(* PLC-axis motion: dosing pumps / shuttle. Old contract P176+i target,\n   P208+i speed, P240+i acc + JOGKEY. Jog value 110 = \"go to target\" (move\n   abs), +/-1 = continuous run, 0 = stop. Axis map: old idx 8 (side-by-side\n   table) -> axis 6 (W); others identity 0..6. *)\n(* Dosing pumps (idx 3..7): MIXING_DOSING_MOTORS still publishes their speed and\n   acc on the old contract, P_VAL[208+i] / P_VAL[240+i], every scan (speed follows\n   the flow rate). Without this copy every pump run went out at speed 0. The table\n   (idx 8) is seeded from TableMotorSpeed/ACC above. *)\nFOR i := 3 TO 7 DO\n\tPlcAxisSpeed[i] := P_VAL[208 + i];\n\tPlcAxisAcc[i] := P_VAL[240 + i];\nEND_FOR;\n(* The dosing pumps run in PROFILE VELOCITY (CiA 402 mode 3): that is the MACHINE'S\n   configuration now, axes.json \"oper_mode\": 3 on each pump axis (RoboStudio: the axis card's\n   Motion Mode, then Apply). robocnc puts every axis in its configured mode at start-up and at\n   every drive connection, so the program does not request it. A program that needs the other\n   mode while running can still write AXIS_OPER_MODE_REQ (4250 + axis) itself. *)\n\n(* The Eckelmann PLC-axis jog codes: 0 stop; 111 (or +/-n) run at PlcAxisSpeed; 110 go to the\n   target P176+i; 102 PUMP RESET = zero the position counter, NO motion (the port ran every\n   pump after each program end with it). robocnc moves only on an enabled axis and only when\n   the command word CHANGES, so a repeated move word is preceded by a stop. A run is a\n   relative move far away in the run direction, at |speed| -- a negative MT_VEL is replaced\n   by the axis maximum. *)\nFOR i := 0 TO 15 DO\n\t(* a pump being homed (PUMP_HOME) takes its newest command when the homing is over *)\n\tIF PlcAxisJog[i] <> jog_last[i] AND NOT PumpHomeBusy[i] THEN\n\t\tjog_last[i] := PlcAxisJog[i];\n\t\tNclMtSeenBusy[i] := FALSE;\n\t\tNclMtArrived[i] := FALSE;\n\t\tNclMtSince[i] := NclClock;\n\t\tIF PlcAxisMapped[i] >= 0 THEN\n\t\t\tIF PlcAxisJog[i] = 0 THEN\n\t\t\t\tax_cmd(ID := PlcAxisMapped[i], CMD := 80); (* stop *)\n\t\t\t\tNclLastCmd[i] := 80;\n\t\t\t\tNclCmdPending[PlcAxisMapped[i]] := FALSE; (* this word now holds the stop *)\n\t\t\tELSIF PlcAxisJog[i] = 102 THEN\n\t\t\t\tNclPumpZero[i] := NclPumpPos[i];\n\t\t\tELSE\n\t\t\t\t(* UNITS AT THE ROBOCNC BOUNDARY. A dosing pump (PlcAxisPump) is set up on robocnc in\n\t\t\t\t   PumpUnitDeg pump degrees a unit (1.0: degrees). The PLC keeps its\n\t\t\t\t   own units -- pump degrees for targets and positions, rev/min for DosingMotorSpeed and\n\t\t\t\t   its ramp -- so they are converted here and nowhere else: positions / PumpUnitDeg,\n\t\t\t\t   speed and ramp x 6 / PumpUnitDeg. Other PLC axes pass through. *)\n\t\t\t\tIF PlcAxisPump[i] THEN\n\t\t\t\t\tu_pos := PumpUnitDeg; u_vel := PumpUnitDeg / 6.0;\n\t\t\t\tELSE\n\t\t\t\t\tu_pos := 1.0; u_vel := 1.0;\n\t\t\t\tEND_IF;\n\t\t\t\tIF PlcAxisJog[i] = 110 AND PlcAxisPump[i] THEN\n\t\t\t\t\t(* A PUMP'S \"GO TO TARGET\" IS THE TARGET FROM WHERE IT STANDS NOW: the zero is taken\n\t\t\t\t\t   here and the move is RELATIVE. robocnc plans a move from its own command\n\t\t\t\t\t   position, and on a pump that is not the position read back: the drive's 32-bit\n\t\t\t\t\t   count wraps after 32768 units (2048 motor turns at weg 22.5) and a velocity-mode\n\t\t\t\t\t   pump drifts from its command. An absolute target built from the read-back sent\n\t\t\t\t\t   the pump the wrong distance once the two parted. *)\n\t\t\t\t\tNclMtTarget[i] := P_VAL[176 + i];\n\t\t\t\t\tNclPumpZero[i] := NclPumpPos[i];\n\t\t\t\t\twp_mt(ADDR := 3000 + 2 * PlcAxisMapped[i], VALUE := NclMtTarget[i] / u_pos);\n\t\t\t\t\tmt_cmd := 100;                                   (* move relative *)\n\t\t\t\tELSIF PlcAxisJog[i] = 110 THEN\n\t\t\t\t\tNclMtTarget[i] := P_VAL[176 + i];\n\t\t\t\t\twp_mt(ADDR := 3000 + 2 * PlcAxisMapped[i], VALUE := (NclPumpZero[i] + NclMtTarget[i]) / u_pos);\n\t\t\t\t\tmt_cmd := 101;                                   (* move absolute *)\n\t\t\t\tELSE\n\t\t\t\t\t(* FAR, in the run direction -- far in TIME, not a fixed distance: one day at the\n\t\t\t\t\t   commanded speed. A fixed 1.0E7 was 75 days at 1.5 rev/s once the pumps ran in\n\t\t\t\t\t   turns, robocnc read the profile's duration as an overflow and treated the move as\n\t\t\t\t\t   zero-length, and the pump stopped a second after it started. *)\n\t\t\t\t\trun_dist := ABS(PlcAxisSpeed[i]) / u_vel * 86400.0;\n\t\t\t\t\tIF run_dist < 1.0 THEN run_dist := 1.0; END_IF;\n\t\t\t\t\twp_mt(ADDR := 3000 + 2 * PlcAxisMapped[i],\n\t\t\t\t\t      VALUE := SEL(PlcAxisJog[i] < 0, run_dist, -run_dist));\n\t\t\t\t\tmt_cmd := 100;                                   (* move relative *)\n\t\t\t\tEND_IF;\n\t\t\t\twp_mt(ADDR := 3100 + 2 * PlcAxisMapped[i], VALUE := ABS(PlcAxisSpeed[i]) / u_vel);\n\t\t\t\twp_mt(ADDR := 3200 + 2 * PlcAxisMapped[i], VALUE := PlcAxisAcc[i] / u_vel);\n\t\t\t\tIF NclLastCmd[i] = mt_cmd THEN\n\t\t\t\t\tax_cmd(ID := PlcAxisMapped[i], CMD := 80);\n\t\t\t\tEND_IF;\n\t\t\t\tax_cmd(ID := PlcAxisMapped[i], CMD := mt_cmd);\n\t\t\t\tNclLastCmd[i] := mt_cmd;\n\t\t\t\tNclCmdPending[PlcAxisMapped[i]] := FALSE; (* this word now holds the move *)\n\t\t\tEND_IF;\n\t\tEND_IF;\n\tEND_IF;\nEND_FOR;\n\n(* Every parameter this PLC has written is sent again whenever robocnc's link comes back: a\n   restarted robocnc starts from an empty bank and forgets which parameters are the PLC's,\n   and nothing here would otherwise write them again until they changed. *)\nIF CncLinkOk AND NOT link_was_ok THEN\n\tFOR i := 1024 TO 2047 DO\n\t\tIF p_owned[i] THEN P_DIRTY[i] := TRUE; END_IF;\n\tEND_FOR;\n\t(* the simulation flag always: a fresh robocnc already holding the same value would\n\t   otherwise never receive it, never count it as the PLC's, and let an .init replace it *)\n\tP_VAL[2047] := SEL(SimulationActive, 0.0, 1.0); P_DIRTY[2047] := TRUE;\n\t(* ...and the seed report: a restarted robocnc starts with PARAM_SEED_DONE (2067) at 0 and\n\t   defers every first build until it is told again, which a latched seed_done never did *)\n\tseed_done := FALSE;\nEND_IF;\nlink_was_ok := CncLinkOk;\n\n(* dirty P-parameter flush, max 4 per scan (writable bank P1024..2047) *)\nflushed := 0;\ni := 1024;\nWHILE (i < 2048) AND (flushed < 4) DO\n\tIF P_DIRTY[i] THEN\n\t\twp_flush(ADDR := 4300 + 2 * (i - 1024), VALUE := P_VAL[i]);\n\t\tIF wp_flush.DONE THEN P_DIRTY[i] := FALSE; p_owned[i] := TRUE; END_IF;\n\t\tflushed := flushed + 1;\n\tEND_IF;\n\ti := i + 1;\nEND_WHILE;\n\n(* A pass that walked the whole bank without finding anything dirty means everything this PLC\n   owns has reached robocnc. Latched once: it says \"the seed completed\", not \"nothing is dirty\n   right now\", so a later recipe write does not retract it. Told to robocnc so it can refuse to\n   take a FIRST build of a program whose coordinates we own until we have actually sent them --\n   the guarantee is then enforced on both sides rather than by assuming the operator is slow. *)\nIF (NOT seed_done) AND (flushed = 0) AND (i >= 2048) THEN\n\twp_seed(ADDR := 2067, VALUE := 1);\n\tIF wp_seed.DONE THEN seed_done := TRUE; END_IF;\nEND_IF;"
+   },
+   "documentation": ""
+  },
+  {
+   "name": "NCL_REFERENCE",
+   "pouType": "program",
+   "interface": {
+    "variables": [
+     {
+      "name": "CncLinkOk",
+      "class": "external",
+      "type": {
+       "definition": "base-type",
+       "value": "BOOL"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "DriveEnableReq",
+      "class": "external",
+      "type": {
+       "definition": "base-type",
+       "value": "BOOL"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "EnableRequiredMask",
+      "class": "external",
+      "type": {
+       "definition": "base-type",
+       "value": "INT"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "HomingDone",
+      "class": "external",
+      "type": {
+       "definition": "base-type",
+       "value": "BOOL"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "NcEnabledMask",
+      "class": "external",
+      "type": {
+       "definition": "base-type",
+       "value": "INT"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "SystemReady",
+      "class": "external",
+      "type": {
+       "definition": "base-type",
+       "value": "BOOL"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "RefPromptActive",
+      "class": "external",
+      "type": {
+       "definition": "base-type",
+       "value": "BOOL"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "RefDeclined",
+      "class": "external",
+      "type": {
+       "definition": "base-type",
+       "value": "BOOL"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "HmiRefConfirm",
+      "class": "external",
+      "type": {
+       "definition": "base-type",
+       "value": "BOOL"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "HmiRefCancel",
+      "class": "external",
+      "type": {
+       "definition": "base-type",
+       "value": "BOOL"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "NclRefAskAfterEmergency",
+      "class": "external",
+      "type": {
+       "definition": "base-type",
+       "value": "BOOL"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "homing_sent",
+      "class": "local",
+      "type": {
+       "definition": "base-type",
+       "value": "BOOL"
+      },
+      "location": "",
+      "initialValue": "FALSE",
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "home_pending",
+      "class": "local",
+      "type": {
+       "definition": "base-type",
+       "value": "BOOL"
+      },
+      "location": "",
+      "initialValue": "FALSE",
+      "documentation": "the operator confirmed: HOME_ALL_REQ until robocnc takes it",
+      "debug": false
+     },
+     {
+      "name": "wp_home",
+      "class": "local",
+      "type": {
+       "definition": "user-data-type",
+       "value": "WRITE_PARAM_INT"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     }
+    ]
+   },
+   "body": {
+    "language": "st",
+    "value": "(* SystemReady, the HMI's reference question and the reference run (HOME_ALL_REQ). *)\nSystemReady := ((NcEnabledMask AND EnableRequiredMask) = EnableRequiredMask) AND CncLinkOk;\n\n(* reference run (manual 8.1: READY, then reference): once the required\n   axes report enabled after a READY press, reference the machine\n   (robocnc HOME ALL, EtherCAT-native; replaces REFPUNKT). Sent once per\n   enable; the GUI cannot do this while the PLC holds :5008 (S1.F.2\n   lockout), so it has to be here. *)\n(* ONE REQUEST, robocnc's order. Which axes home and in which order -- Z first, so the head is\n   lifted clear before anything travels sideways, then X and Y -- is robocnc's axis\n   configuration (axes.json home_order, beside the limits), as it was the NC's machine data on\n   the original. The PLC asks once (HOME_ALL_REQ 2068) when the drives are up and the machine\n   has never been referenced; the next Ready press asks again if that run did not finish. *)\n(* ASKED, NOT AUTOMATIC. With the drives enabled after a Ready hold and the machine not referenced,\n   the HMI asks \"Reference the axes?\" (RefPromptActive). Yes homes; Cancel leaves the machine\n   unreferenced -- nothing moves until it is (START_STOP refuses every program start while\n   HomingDone is FALSE) -- and the question is not asked again until an emergency stop has been\n   pressed (or robocnc was lost): release it, Ready to clear, hold Ready to enable, and it comes back. *)\nRefPromptActive := SystemReady AND DriveEnableReq AND (NOT HomingDone OR NclRefAskAfterEmergency)\n                   AND NOT homing_sent AND NOT home_pending AND NOT RefDeclined;\nIF RefPromptActive AND HmiRefConfirm THEN home_pending := TRUE; NclRefAskAfterEmergency := FALSE; END_IF;\nIF RefPromptActive AND HmiRefCancel THEN RefDeclined := TRUE; NclRefAskAfterEmergency := FALSE; END_IF;\nHmiRefConfirm := FALSE;\nHmiRefCancel := FALSE;\nIF home_pending AND SystemReady AND DriveEnableReq THEN\n\twp_home(ADDR := 2068, VALUE := 1);\n\tIF wp_home.DONE THEN homing_sent := TRUE; home_pending := FALSE; END_IF;\nEND_IF;\nIF NOT (SystemReady AND DriveEnableReq) THEN homing_sent := FALSE; home_pending := FALSE; END_IF;"
+   },
+   "documentation": ""
+  },
+  {
+   "name": "NCL_SAFETY",
+   "pouType": "program",
+   "interface": {
+    "variables": [
+     {
+      "name": "CncLinkOk",
+      "class": "external",
+      "type": {
+       "definition": "base-type",
+       "value": "BOOL"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "DriveEnableReq",
+      "class": "external",
+      "type": {
+       "definition": "base-type",
+       "value": "BOOL"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "EmergencyOK",
+      "class": "external",
+      "type": {
+       "definition": "base-type",
+       "value": "BOOL"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "HomeRequiredMask",
+      "class": "external",
+      "type": {
+       "definition": "base-type",
+       "value": "INT"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "HomingDone",
+      "class": "external",
+      "type": {
+       "definition": "base-type",
+       "value": "BOOL"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "MachineStatus",
+      "class": "external",
+      "type": {
+       "definition": "base-type",
+       "value": "INT"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "NcHomedMask",
+      "class": "external",
+      "type": {
+       "definition": "base-type",
+       "value": "INT"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "RefDeclined",
+      "class": "external",
+      "type": {
+       "definition": "base-type",
+       "value": "BOOL"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "NclCmdPending",
+      "class": "external",
+      "type": {
+       "definition": "array",
+       "value": "ARRAY [0..15] OF BOOL",
+       "data": {
+        "baseType": {
+         "definition": "base-type",
+         "value": "BOOL"
+        },
+        "dimensions": [
+         {
+          "dimension": "0..15"
+         }
+        ]
+       }
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "NclStopCode",
+      "class": "external",
+      "type": {
+       "definition": "base-type",
+       "value": "INT"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "NclRefAskAfterEmergency",
+      "class": "external",
+      "type": {
+       "definition": "base-type",
+       "value": "BOOL"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "i",
+      "class": "local",
+      "type": {
+       "definition": "base-type",
+       "value": "INT"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "F_TRIG_RefEmergency",
+      "class": "local",
+      "type": {
+       "definition": "user-data-type",
+       "value": "F_TRIG"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "TON_LinkLost",
+      "class": "local",
+      "type": {
+       "definition": "user-data-type",
+       "value": "TON"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "R_TRIG_NcLost",
+      "class": "local",
+      "type": {
+       "definition": "user-data-type",
+       "value": "R_TRIG"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     }
+    ]
+   },
+   "body": {
+    "language": "st",
+    "value": "(* An emergency stop brakes every axis, a lost robocnc drops the enable, HomingDone. *)\n(* homing: RoboCNC per-axis homed bits; required set = X,Y,Z (2#111).\n   Original checked REFPUNKT_ANGEFAHREN_W = 511 (9 axes) with 5 enabled -\n   over-broad; requirement now explicit. *)\n(* AN EMERGENCY STOP DROPS THE DRIVES, NOT THE REFERENCE. The drives go off as the machine's safety\n   chain switches them off, and only a Ready press enables them again (6.1 item 3, 8.1 step 2).\n   robocnc keeps an axis homed across a disable, so a machine that has been referenced once stays\n   referenced: it is homed again only if it never was (after power-up, or a robocnc restart). *)\nF_TRIG_RefEmergency(CLK := EmergencyOK);\nIF F_TRIG_RefEmergency.Q THEN\n\tDriveEnableReq := FALSE;\n\tRefDeclined := FALSE;          (* the reference question comes back after an emergency stop *)\n\t(* ...EVERY time, also on a machine that is still referenced (robocnc keeps the reference\n\t   across the stop): the operator decides whether the axes are homed again (user, 2026-11-11). *)\n\tNclRefAskAfterEmergency := TRUE;\n\t(* EVERY AXIS STOPS, whatever moves it: a program (START_STOP stops it, FAULTS repeats that),\n\t   a move or a jog from the HMI's developer page (sent straight to robocnc), the reference\n\t   run, a pump. robocnc's 81 per axis: braked at its emergency deceleration, then disabled --\n\t   the reference is kept. Sent below until robocnc has it, for all 16 axis slots (an axis\n\t   robocnc does not have ignores it), also when the drives were not enabled. *)\n\tNclStopCode := 81;\n\tFOR i := 0 TO 15 DO NclCmdPending[i] := TRUE; END_FOR;\nEND_IF;\n(* A LOST ROBOCNC DROPS THE ENABLE REQUEST TOO. A restarted robocnc comes up with every axis off\n   and unreferenced; left TRUE here, the PLC went on believing the drives were requested, and a\n   Ready press had nothing consistent to start from. robocnc is gone when its link stays down for\n   1 s (a single failed read is not), or when it answers in RESET (0) -- a restart, or the fault\n   recovery in START_STOP. Taken on the edge: the next Ready hold enables and references as at\n   power-up, also while robocnc is still in its INIT. *)\nTON_LinkLost(IN := NOT CncLinkOk, PT := t#1s);\nR_TRIG_NcLost(CLK := TON_LinkLost.Q OR (CncLinkOk AND MachineStatus = 0));\nIF R_TRIG_NcLost.Q THEN\n\tDriveEnableReq := FALSE;\n\tRefDeclined := FALSE;          (* ...and after a robocnc restart, which lost the reference *)\nEND_IF;\nIF (NcHomedMask AND HomeRequiredMask) = HomeRequiredMask THEN\n\tHomingDone := TRUE;\nELSE\n\tHomingDone := FALSE;\nEND_IF;"
+   },
+   "documentation": ""
+  },
+  {
+   "name": "NCL_START",
+   "pouType": "program",
+   "interface": {
+    "variables": [
+     {
+      "name": "NcFaultStop",
+      "class": "external",
+      "type": {
+       "definition": "base-type",
+       "value": "BOOL"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "HomingDone",
+      "class": "external",
+      "type": {
+       "definition": "base-type",
+       "value": "BOOL"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "ButtonReset",
+      "class": "external",
+      "type": {
+       "definition": "base-type",
+       "value": "BOOL"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "CalibrationStart",
+      "class": "external",
+      "type": {
+       "definition": "base-type",
+       "value": "BYTE"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "CncLinkOk",
+      "class": "external",
+      "type": {
+       "definition": "base-type",
+       "value": "BOOL"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "GoMaintenanceStart",
+      "class": "external",
+      "type": {
+       "definition": "base-type",
+       "value": "BYTE"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "LineLoadingStart",
+      "class": "external",
+      "type": {
+       "definition": "base-type",
+       "value": "BYTE"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "MachineStatus",
+      "class": "external",
+      "type": {
+       "definition": "base-type",
+       "value": "INT"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "ManuelCleaningStart",
+      "class": "external",
+      "type": {
+       "definition": "base-type",
+       "value": "BYTE"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "ManuelDispensingStart",
+      "class": "external",
+      "type": {
+       "definition": "base-type",
+       "value": "BYTE"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "MessageProgramStartFailed",
+      "class": "external",
+      "type": {
+       "definition": "base-type",
+       "value": "BOOL"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "NcProgramRunning",
+      "class": "external",
+      "type": {
+       "definition": "base-type",
+       "value": "BOOL"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "NcProgReq",
+      "class": "external",
+      "type": {
+       "definition": "base-type",
+       "value": "INT"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "ProgramStart",
+      "class": "external",
+      "type": {
+       "definition": "base-type",
+       "value": "BYTE"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "PumpHoming",
+      "class": "external",
+      "type": {
+       "definition": "base-type",
+       "value": "BOOL"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "ParamsVerified",
+      "class": "external",
+      "type": {
+       "definition": "base-type",
+       "value": "BOOL"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "ParamsVerifyFailed",
+      "class": "external",
+      "type": {
+       "definition": "base-type",
+       "value": "BOOL"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "P_DIRTY",
+      "class": "external",
+      "type": {
+       "definition": "array",
+       "value": "ARRAY [0..2047] OF BOOL",
+       "data": {
+        "baseType": {
+         "definition": "base-type",
+         "value": "BOOL"
+        },
+        "dimensions": [
+         {
+          "dimension": "0..2047"
+         }
+        ]
+       }
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "P_VAL",
+      "class": "external",
+      "type": {
+       "definition": "array",
+       "value": "ARRAY [0..2047] OF REAL",
+       "data": {
+        "baseType": {
+         "definition": "base-type",
+         "value": "REAL"
+        },
+        "dimensions": [
+         {
+          "dimension": "0..2047"
+         }
+        ]
+       }
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "NcProgVersionReq",
+      "class": "external",
+      "type": {
+       "definition": "base-type",
+       "value": "INT"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "NclStartStep",
+      "class": "external",
+      "type": {
+       "definition": "base-type",
+       "value": "INT"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "params_pending",
+      "class": "local",
+      "type": {
+       "definition": "base-type",
+       "value": "BOOL"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "k",
+      "class": "local",
+      "type": {
+       "definition": "base-type",
+       "value": "INT"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "wp_prog",
+      "class": "local",
+      "type": {
+       "definition": "user-data-type",
+       "value": "WRITE_PARAM_INT"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "wp_ver",
+      "class": "local",
+      "type": {
+       "definition": "user-data-type",
+       "value": "WRITE_PARAM_INT"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "st_req",
+      "class": "local",
+      "type": {
+       "definition": "user-data-type",
+       "value": "RCNC_STATE_REQ"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "stop_step",
+      "class": "local",
+      "type": {
+       "definition": "base-type",
+       "value": "INT"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "0 idle, 1 stop sent",
+      "debug": false
+     },
+     {
+      "name": "prog_no",
+      "class": "local",
+      "type": {
+       "definition": "base-type",
+       "value": "INT"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "TON_StartTimeout",
+      "class": "local",
+      "type": {
+       "definition": "user-data-type",
+       "value": "TON"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "reset_step",
+      "class": "local",
+      "type": {
+       "definition": "base-type",
+       "value": "INT"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "robocnc fault recovery: 0 idle, 1 RESET sent, 2 INIT sent",
+      "debug": false
+     },
+     {
+      "name": "TON_ResetTimeout",
+      "class": "local",
+      "type": {
+       "definition": "user-data-type",
+       "value": "TON"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "TON_InitTimeout",
+      "class": "local",
+      "type": {
+       "definition": "user-data-type",
+       "value": "TON"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     }
+    ]
+   },
+   "body": {
+    "language": "st",
+    "value": "(* THE PROGRAM START, called by START_STOP where the original started the NC: robocnc's fault recovery, then build -> ready -> run of the program START_STOP allows (level-held requests), refused without a reference or on parameters robocnc lacks. *)\n(* -- robocnc state recovery --\n   robocnc comes up in RESET (0) after every start of its own and accepts nothing until\n   STATE_REQ goes INIT (1), so a power cycle left a machine the panel could not start. And\n   FAULTY (13) latches until STATE_REQ goes RESET (0) and then INIT (1). The Eckelmann reset key\n   cleared NC errors from the panel, so the operator's Reset, or simply asking for a start,\n   does the same here. RESET is held until robocnc has left FAULTY before INIT follows: two\n   writes one scan apart can land between two FSM samples and the RESET is never seen.\n   Gated on CncLinkOk because MachineStatus also reads 0 while the :5008 link is down. *)\nIF reset_step = 0 AND NclStartStep = 0 AND CncLinkOk AND MachineStatus = 13 AND NOT NcFaultStop\n   AND (ButtonReset OR ProgramStart <> 0) THEN\n\tst_req(REQ := 0);\n\treset_step := 1;\nELSIF reset_step = 0 AND NclStartStep = 0 AND CncLinkOk AND MachineStatus = 0 THEN\n\tst_req(REQ := 1);\n\treset_step := 2;\nELSIF reset_step = 1 AND (MachineStatus <> 13 OR TON_ResetTimeout.Q) THEN\n\tst_req(REQ := 1);\n\treset_step := 2;\nELSIF reset_step = 2 AND MachineStatus <> 13 AND MachineStatus <> 0 THEN\n\treset_step := 0;\nELSIF reset_step = 2 AND TON_InitTimeout.Q THEN\n\tIF MachineStatus = 13 THEN\n\t\tProgramStart := 0;\n\t\tMessageProgramStartFailed := TRUE;\n\tEND_IF;\n\treset_step := 0;                                     (* RESET: INIT again next scan *)\nEND_IF;\nTON_ResetTimeout(IN := (reset_step = 1), PT := t#3s);\nTON_InitTimeout(IN := (reset_step = 2), PT := t#5s);\n\n(* -- start sequencer: build -> ready -> run (level-held requests) -- *)\n(* A start waits until every parameter this PLC wrote has reached robocnc. The writes are\n   flushed at most 4 per scan, the start request goes out at once: robocnc then built and\n   checked the plan against the OLD value (8052 with P1835 = 1 while the button had set 2),\n   and the mismatch latched FAULTY. The original wrote its parameters synchronously. *)\n(* PORT: no start without a reference. The Eckelmann NC refused a program start on an\n   unreferenced machine (its start echo 241 asked for the reference run instead); robocnc keeps\n   its axes homed across an emergency stop, so the PLC refuses here: the request is dropped and\n   MessageHoming (\"Reference the system\") stays up until homing is done (manual 6.1, 8.1). *)\nIF ProgramStart <> 0 AND NclStartStep = 0 AND NOT HomingDone THEN\n\tProgramStart := 0;\n\tManuelDispensingStart := 0;\n\tManuelCleaningStart := 0;\n\tGoMaintenanceStart := 0;\n\tLineLoadingStart := 0;\n\tCalibrationStart := 0;\nEND_IF;\nparams_pending := FALSE;\nIF ProgramStart <> 0 AND NclStartStep = 0 THEN\n\tFOR k := 1024 TO 2047 DO\n\t\tIF P_DIRTY[k] THEN params_pending := TRUE; EXIT; END_IF;\n\tEND_FOR;\nEND_IF;\n(* NOT ON PARAMETERS ROBOCNC DOES NOT HAVE (PARAM_VERIFY): a start waits until robocnc holds every\n   parameter this PLC owns, and is dropped -- said, not silent -- when that does not happen in 10 s *)\nIF ProgramStart <> 0 AND NclStartStep = 0 AND ParamsVerifyFailed THEN\n\tProgramStart := 0;\n\tManuelDispensingStart := 0;\n\tManuelCleaningStart := 0;\n\tGoMaintenanceStart := 0;\n\tLineLoadingStart := 0;\n\tCalibrationStart := 0;\n\tMessageProgramStartFailed := TRUE;\nEND_IF;\nIF ProgramStart <> 0 AND NclStartStep = 0 AND NOT PumpHoming AND stop_step = 0 AND reset_step = 0 AND MachineStatus <> 13\n   AND NOT NcProgramRunning AND NOT params_pending AND ParamsVerified THEN\n\tCASE BYTE_TO_INT(ProgramStart) OF\n\t\t1:  prog_no := NcProgReq;                        (* HMI-selected program *)\n\t\t17: prog_no := REAL_TO_INT(P_VAL[514]);          (* cleaning, 8051 *)\n\t\t33: prog_no := REAL_TO_INT(P_VAL[516]);          (* manual dispensing, 8052 *)\n\t\t49: prog_no := REAL_TO_INT(P_VAL[518]);          (* maintenance, 8053 *)\n\t\t81: prog_no := REAL_TO_INT(P_VAL[522]);          (* line loading, 8056 *)\n\t\t97: prog_no := REAL_TO_INT(P_VAL[524]);          (* calibration, 8055/8057 *)\n\tELSE\n\t\tprog_no := NcProgReq;\n\tEND_CASE;\n\tIF prog_no > 0 THEN\n\t\twp_prog(ADDR := 2051, VALUE := prog_no);\n\t\t(* THE INIT VERSION (PROGRAM_VERSION_REQ 2351): the HMI's choice for its own program, the\n\t\t   default (<n>.init) for the PLC's cleaning, manual and maintenance programs *)\n\t\twp_ver(ADDR := 2351, VALUE := SEL(BYTE_TO_INT(ProgramStart) = 1, 0, NcProgVersionReq));\n\t\tst_req(REQ := 5);                                (* GCODE_INIT: build *)\n\t\tNclStartStep := 1;\n\tELSE\n\t\tProgramStart := 0;                               (* nothing selected *)\n\tEND_IF;\nEND_IF;\nIF NclStartStep = 1 AND MachineStatus = 6 AND ParamsVerified THEN   (* GCODE_READY, and still verified *)\n\tst_req(REQ := 7);                                    (* GCODE_ACTIVE: run *)\n\tNclStartStep := 2;\nEND_IF;\n(* A PROGRAM robocnc REFUSES fails the start the moment it says so: it does not load, or it names a\n   parameter outside P0..P2047 -- robocnc goes FAULTY with the reason and the row. Waiting out the\n   240 s below for a build that already failed left the operator with a Start that did nothing.\n   The next start, or Reset, clears FAULTY (the recovery above). *)\n(* A FAILED START DROPS ITS REQUEST TOO: the service requests (maintenance, calibration, ...) are level\n   bytes that START_STOP turns into ProgramStart every scan, so clearing ProgramStart alone re-armed the\n   failed request, and it ran later -- whenever the machine was next free, e.g. when the operator had\n   asked for something else meanwhile. *)\nIF (NclStartStep = 1 OR NclStartStep = 2) AND MachineStatus = 13 THEN\n\tNclStartStep := 0; ProgramStart := 0;\n\tManuelDispensingStart := 0;\n\tManuelCleaningStart := 0;\n\tGoMaintenanceStart := 0;\n\tLineLoadingStart := 0;\n\tCalibrationStart := 0;\n\tMessageProgramStartFailed := TRUE;\nEND_IF;\n(* Must outlast robocnc's auto_rebuild_timeout_s (cfg/system.json, 200 s here): a start whose\n   recipe changed rebuilds the plan first, and 8001 takes 83 s to build on the MCM20.1. *)\nTON_StartTimeout(IN := (NclStartStep > 0), PT := t#240s);\nIF TON_StartTimeout.Q THEN\n\tNclStartStep := 0; ProgramStart := 0;\n\tManuelDispensingStart := 0;\n\tManuelCleaningStart := 0;\n\tGoMaintenanceStart := 0;\n\tLineLoadingStart := 0;\n\tCalibrationStart := 0;\n\tMessageProgramStartFailed := TRUE;\nEND_IF;"
+   },
+   "documentation": ""
+  },
+  {
+   "name": "NCL_STOP",
+   "pouType": "program",
+   "interface": {
+    "variables": [
+     {
+      "name": "st_req",
+      "class": "local",
+      "type": {
+       "definition": "user-data-type",
+       "value": "RCNC_STATE_REQ"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     }
+    ]
+   },
+   "body": {
+    "language": "st",
+    "value": "(* the running program is stopped (OPER_STOP), called by START_STOP *)\nst_req(REQ := 12);"
+   },
+   "documentation": ""
+  },
+  {
+   "name": "PANEL_OVR",
+   "pouType": "program",
+   "interface": {
+    "variables": [
+     {
+      "name": "SimulationActive",
+      "class": "external",
+      "type": {
+       "definition": "base-type",
+       "value": "BOOL"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "CncLinkOk",
+      "class": "external",
+      "type": {
+       "definition": "base-type",
+       "value": "BOOL"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "OVR_REQ",
+      "class": "local",
+      "type": {
+       "definition": "base-type",
+       "value": "INT"
+      },
+      "location": "%QW312",
+      "initialValue": null,
+      "documentation": "HMI->PLC: the feed override wanted while simulation runs, 0..100 %",
+      "debug": false
+     },
+     {
+      "name": "ST_OVR",
+      "class": "local",
+      "type": {
+       "definition": "base-type",
+       "value": "INT"
+      },
+      "location": "%QW384",
+      "initialValue": null,
+      "documentation": "PLC->HMI: robocnc's feed override in simulation, % (100 outside it)",
+      "debug": false
+     },
+     {
+      "name": "wp_ovr",
+      "class": "local",
+      "type": {
+       "definition": "user-data-type",
+       "value": "WRITE_PARAM_INT"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "rd_ovr",
+      "class": "local",
+      "type": {
+       "definition": "user-data-type",
+       "value": "READ_PARAM_INT"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "want",
+      "class": "local",
+      "type": {
+       "definition": "base-type",
+       "value": "INT"
+      },
+      "location": "",
+      "initialValue": "100",
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "written",
+      "class": "local",
+      "type": {
+       "definition": "base-type",
+       "value": "INT"
+      },
+      "location": "",
+      "initialValue": "100",
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "req_l",
+      "class": "local",
+      "type": {
+       "definition": "base-type",
+       "value": "INT"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "sim_l",
+      "class": "local",
+      "type": {
+       "definition": "base-type",
+       "value": "BOOL"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "seen",
+      "class": "local",
+      "type": {
+       "definition": "base-type",
+       "value": "BOOL"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "robocnc has said back the value last written: only then is a difference someone else's",
+      "debug": false
+     },
+     {
+      "name": "link_l",
+      "class": "local",
+      "type": {
+       "definition": "base-type",
+       "value": "BOOL"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     }
+    ]
+   },
+   "body": {
+    "language": "st",
+    "value": "(* THE PANEL'S FEED OVERRIDE, IN SIMULATION ONLY (user, 2026-11-20). While simulation runs the panel\n   shows an override button (\"x %\") with a 0..100 % slider; robocnc's override (OVERRIDE_REQ 2050)\n   follows it. Simulation starts at 100 % whatever the slider said last, and its end puts 100 % back.\n   Written only on a change, so RoboStudio's own override is left alone outside simulation.\n   BOTH WAYS (2026-11-24): robocnc's override is read back, so one set in RoboStudio is the panel's\n   too -- it showed only its own last value before. The last change wins, here or there. *)\nrd_ovr(ADDR := 2050);\n(* robocnc back after a restart or a lost link (2026-11-28): it starts at its own 100 %, which is\n   not someone else's change. The panel's value is written again, and only after robocnc has said\n   it back is a difference taken from RoboStudio. It went back to 100 % before. *)\nIF CncLinkOk AND NOT link_l AND SimulationActive THEN\n\twritten := -1;\n\tseen := FALSE;\nEND_IF;\nlink_l := CncLinkOk;\nIF SimulationActive AND NOT sim_l THEN\n\twant := 100;\n\treq_l := OVR_REQ;\nELSIF SimulationActive AND OVR_REQ <> req_l THEN\n\treq_l := OVR_REQ;\n\twant := LIMIT(0, OVR_REQ, 100);\nELSIF NOT SimulationActive AND sim_l THEN\n\twant := 100;\nELSIF SimulationActive AND want = written AND seen AND CncLinkOk AND rd_ovr.VALID AND rd_ovr.VALUE <> written THEN\n\t(* changed elsewhere (RoboStudio): taken as the panel's value, not written back over *)\n\twant := LIMIT(0, rd_ovr.VALUE, 100);\n\twritten := want;\nEND_IF;\nsim_l := SimulationActive;\n(* written until robocnc has it *)\nIF want <> written AND CncLinkOk THEN\n\twp_ovr(ADDR := 2050, VALUE := want);\n\tIF wp_ovr.DONE THEN written := want; seen := FALSE; END_IF;\nEND_IF;\nIF rd_ovr.VALID AND rd_ovr.VALUE = written THEN seen := TRUE; END_IF;\nST_OVR := want;"
+   },
+   "documentation": ""
+  },
+  {
+   "name": "PARAM_VERIFY",
+   "pouType": "program",
+   "interface": {
+    "variables": [
+     {
+      "name": "p_owned",
+      "class": "external",
+      "type": {
+       "definition": "array",
+       "value": "ARRAY[1024..2047] OF BOOL",
+       "data": {
+        "baseType": {
+         "definition": "base-type",
+         "value": "BOOL"
+        },
+        "dimensions": [
+         {
+          "dimension": "1024..2047"
+         }
+        ]
+       }
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "seed_done",
+      "class": "external",
+      "type": {
+       "definition": "base-type",
+       "value": "BOOL"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "P_DIRTY",
+      "class": "external",
+      "type": {
+       "definition": "array",
+       "value": "ARRAY [0..2047] OF BOOL",
+       "data": {
+        "baseType": {
+         "definition": "base-type",
+         "value": "BOOL"
+        },
+        "dimensions": [
+         {
+          "dimension": "0..2047"
+         }
+        ]
+       }
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "CncLinkOk",
+      "class": "external",
+      "type": {
+       "definition": "base-type",
+       "value": "BOOL"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "ProgramStart",
+      "class": "external",
+      "type": {
+       "definition": "base-type",
+       "value": "BYTE"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "ParamsVerified",
+      "class": "external",
+      "type": {
+       "definition": "base-type",
+       "value": "BOOL"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "ParamsVerifyFailed",
+      "class": "external",
+      "type": {
+       "definition": "base-type",
+       "value": "BOOL"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "rd_count",
+      "class": "local",
+      "type": {
+       "definition": "user-data-type",
+       "value": "READ_PARAM_INT"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "rd_seed",
+      "class": "local",
+      "type": {
+       "definition": "user-data-type",
+       "value": "READ_PARAM_INT"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "k",
+      "class": "local",
+      "type": {
+       "definition": "base-type",
+       "value": "INT"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "owned",
+      "class": "local",
+      "type": {
+       "definition": "base-type",
+       "value": "INT"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "dirty",
+      "class": "local",
+      "type": {
+       "definition": "base-type",
+       "value": "BOOL"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "lost",
+      "class": "local",
+      "type": {
+       "definition": "base-type",
+       "value": "BOOL"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "TON_Lost",
+      "class": "local",
+      "type": {
+       "definition": "user-data-type",
+       "value": "TON"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "TON_Wait",
+      "class": "local",
+      "type": {
+       "definition": "user-data-type",
+       "value": "TON"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     }
+    ]
+   },
+   "body": {
+    "language": "st",
+    "value": "(* PARAM_VERIFY -- NO PROGRAM STARTS ON PARAMETERS ROBOCNC DOES NOT HAVE (robocnc 1.9.0).\n   A program reads the PLC's parameters (positions, heights, strokes: 8001's dispensing height is\n   worked out from P1818 and P1851) when it is built and run. The PLC used to trust that every write\n   it had made had arrived; a robocnc that restarted unnoticed, or lost a write, ran on zeros -- a\n   dispensing height of 0 is the table. So, while a start is asked for:\n     robocnc says how many different PLC parameters it holds (PLC_PARAM_COUNT 1192) and whether the\n     PLC said it sent them all (PLC_SEED_SEEN 1193); with nothing left to send here, it must hold at\n     least as many as this PLC owns (p_owned) -> ParamsVerified, START_STOP's gate.\n   Fewer for half a second: robocnc lost them -> every owned parameter is sent again and the seed\n   reported again. Not verified 10 s after the start was asked for -> ParamsVerifyFailed: START_STOP\n   drops the start and says so (MessageProgramStartFailed). robocnc refuses a build or a run of its\n   own while a linked PLC has not reported the seed (NC_REFUSED_PLC_PARAMS), so both sides hold. *)\nParamsVerified := FALSE;\nlost := FALSE;\nIF CncLinkOk AND ProgramStart <> 0 THEN\n\trd_count(ADDR := 1192);\n\trd_seed(ADDR := 1193);\n\towned := 0;\n\tdirty := FALSE;\n\tFOR k := 1024 TO 2047 DO\n\t\tIF p_owned[k] THEN owned := owned + 1; END_IF;\n\t\tIF P_DIRTY[k] THEN dirty := TRUE; END_IF;\n\tEND_FOR;\n\tIF rd_count.VALID AND rd_seed.VALID AND NOT dirty THEN\n\t\tlost := seed_done AND rd_count.VALUE < owned;\n\t\tParamsVerified := rd_seed.VALUE = 1 AND rd_count.VALUE >= owned;\n\tEND_IF;\nEND_IF;\nTON_Lost(IN := lost, PT := t#500ms);\nIF TON_Lost.Q THEN\n\tFOR k := 1024 TO 2047 DO\n\t\tIF p_owned[k] THEN P_DIRTY[k] := TRUE; END_IF;\n\tEND_FOR;\n\tseed_done := FALSE;\nEND_IF;\nTON_Wait(IN := CncLinkOk AND ProgramStart <> 0 AND NOT ParamsVerified, PT := t#10s);\nParamsVerifyFailed := TON_Wait.Q;"
+   },
+   "documentation": ""
+  },
+  {
+   "name": "PUMP_HOME",
+   "pouType": "program",
+   "interface": {
+    "variables": [
+     {
+      "name": "PlcAxisPump",
+      "class": "external",
+      "type": {
+       "definition": "array",
+       "value": "ARRAY [0..15] OF BOOL",
+       "data": {
+        "baseType": {
+         "definition": "base-type",
+         "value": "BOOL"
+        },
+        "dimensions": [
+         {
+          "dimension": "0..15"
+         }
+        ]
+       }
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "PlcAxisJog",
+      "class": "external",
+      "type": {
+       "definition": "array",
+       "value": "ARRAY [0..15] OF INT",
+       "data": {
+        "baseType": {
+         "definition": "base-type",
+         "value": "INT"
+        },
+        "dimensions": [
+         {
+          "dimension": "0..15"
+         }
+        ]
+       }
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "PlcAxisMapped",
+      "class": "external",
+      "type": {
+       "definition": "array",
+       "value": "ARRAY [0..15] OF INT",
+       "data": {
+        "baseType": {
+         "definition": "base-type",
+         "value": "INT"
+        },
+        "dimensions": [
+         {
+          "dimension": "0..15"
+         }
+        ]
+       }
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "NcProgramRunning",
+      "class": "external",
+      "type": {
+       "definition": "base-type",
+       "value": "BOOL"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "ProgramStart",
+      "class": "external",
+      "type": {
+       "definition": "base-type",
+       "value": "BYTE"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "NcTargetReachedW",
+      "class": "external",
+      "type": {
+       "definition": "base-type",
+       "value": "INT"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "NcHomedMask",
+      "class": "external",
+      "type": {
+       "definition": "base-type",
+       "value": "INT"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "NcEnabledMask",
+      "class": "external",
+      "type": {
+       "definition": "base-type",
+       "value": "INT"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "CncLinkOk",
+      "class": "external",
+      "type": {
+       "definition": "base-type",
+       "value": "BOOL"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "DriveEnableReq",
+      "class": "external",
+      "type": {
+       "definition": "base-type",
+       "value": "BOOL"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "EmergencyOK",
+      "class": "external",
+      "type": {
+       "definition": "base-type",
+       "value": "BOOL"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "HomingDone",
+      "class": "external",
+      "type": {
+       "definition": "base-type",
+       "value": "BOOL"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "PumpHomeBusy",
+      "class": "external",
+      "type": {
+       "definition": "array",
+       "value": "ARRAY [0..15] OF BOOL",
+       "data": {
+        "baseType": {
+         "definition": "base-type",
+         "value": "BOOL"
+        },
+        "dimensions": [
+         {
+          "dimension": "0..15"
+         }
+        ]
+       }
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "PumpHoming",
+      "class": "external",
+      "type": {
+       "definition": "base-type",
+       "value": "BOOL"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "PumpHomeFailed",
+      "class": "external",
+      "type": {
+       "definition": "base-type",
+       "value": "BOOL"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "ax_home",
+      "class": "local",
+      "type": {
+       "definition": "user-data-type",
+       "value": "RCNC_AXIS_CMD"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "clock",
+      "class": "local",
+      "type": {
+       "definition": "user-data-type",
+       "value": "TON"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "free-running: clock.ET is \"now\", restarted by every step",
+      "debug": false
+     },
+     {
+      "name": "pending",
+      "class": "local",
+      "type": {
+       "definition": "array",
+       "value": "ARRAY [0..15] OF BOOL",
+       "data": {
+        "baseType": {
+         "definition": "base-type",
+         "value": "BOOL"
+        },
+        "dimensions": [
+         {
+          "dimension": "0..15"
+         }
+        ]
+       }
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "the pump has turned since it was last homed",
+      "debug": false
+     },
+     {
+      "name": "step",
+      "class": "local",
+      "type": {
+       "definition": "base-type",
+       "value": "INT"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "0 idle, 1 standing still, 2 home sent, 3 homed: the drive goes back to its mode",
+      "debug": false
+     },
+     {
+      "name": "cur",
+      "class": "local",
+      "type": {
+       "definition": "base-type",
+       "value": "INT"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "the PLC axis being homed",
+      "debug": false
+     },
+     {
+      "name": "ax",
+      "class": "local",
+      "type": {
+       "definition": "base-type",
+       "value": "INT"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "i",
+      "class": "local",
+      "type": {
+       "definition": "base-type",
+       "value": "INT"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "ready",
+      "class": "local",
+      "type": {
+       "definition": "base-type",
+       "value": "BOOL"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "",
+      "debug": false
+     },
+     {
+      "name": "seen_off",
+      "class": "local",
+      "type": {
+       "definition": "base-type",
+       "value": "BOOL"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "robocnc took the request: the homed bit has dropped",
+      "debug": false
+     },
+     {
+      "name": "ph_step",
+      "class": "local",
+      "type": {
+       "definition": "base-type",
+       "value": "INT"
+      },
+      "location": "",
+      "initialValue": null,
+      "documentation": "the step of the last scan",
+      "debug": false
+     }
+    ]
+   },
+   "body": {
+    "language": "st",
+    "value": "(* THE PUMPS ARE HOMED AFTER EVERY STOP (user, 2026-11-25). In position mode the drive's 32-bit count\n   runs out after 141 pump turns (ratio 14.5; 91 at 22.5): the command stands at the last number and\n   the pump no longer turns. Homing starts the count again, as the Eckelmann pump reset did. The\n   drive homes by its own method (HOME.MODE): it must be \"here, without moving\" on the pumps.\n   One pump after the other, at rest: the pump's command off, the move done, the axis enabled, for\n   100 ms. ALSO WHILE A PROGRAM RUNS (user, 2026-11-28): right after each stop, not after the\n   program and its cleaning. With the axis set Endless in RoboStudio it is homed where it stands in\n   one cycle; the whole reset takes about half a second. Meanwhile a start waits (START_STOP), a pump\n   command waits (PLC_PRG) and a calibration is refused (MIXING_DOSING_MOTORS). A program must need less than the range above in one run. *)\nready := CncLinkOk AND DriveEnableReq AND EmergencyOK AND HomingDone;\nFOR i := 3 TO 7 DO\n\tIF PlcAxisPump[i] AND PlcAxisJog[i] <> 0 AND PlcAxisJog[i] <> 102 AND PlcAxisMapped[i] >= 0 THEN pending[i] := TRUE; END_IF;\nEND_FOR;\n\nclock(IN := step = ph_step, PT := T#60s);\nph_step := step;\n\nIF step = 0 THEN\n\tcur := -1;\n\tFOR i := 7 TO 3 BY -1 DO\n\t\t(* at rest and enabled: a pump still turning does not keep the other one waiting *)\n\t\tIF pending[i] AND (PlcAxisJog[i] = 0 OR PlcAxisJog[i] = 102) AND PlcAxisMapped[i] >= 0 THEN\n\t\t\tIF GETBIT(NcTargetReachedW, PlcAxisMapped[i]) AND GETBIT(NcEnabledMask, PlcAxisMapped[i]) THEN cur := i; END_IF;\n\t\tEND_IF;\n\tEND_FOR;\n\t(* not between a start and its run: ProgramStart is the operator's, waiting to be taken *)\n\tIF cur >= 0 AND ready AND ProgramStart = 0 THEN step := 1; END_IF;\nEND_IF;\n\nIF step > 0 AND step = ph_step THEN   (* a step just entered waits one scan: its clock starts there *)\n\tax := PlcAxisMapped[cur];\n\tIF NOT ready OR NOT GETBIT(NcEnabledMask, ax) THEN\n\t\t(* stopped or disabled: homed at the next rest *)\n\t\tstep := 0;\n\tELSIF step = 1 THEN\n\t\tIF (PlcAxisJog[cur] <> 0 AND PlcAxisJog[cur] <> 102) OR NOT GETBIT(NcTargetReachedW, ax) OR ProgramStart <> 0 THEN\n\t\t\tstep := 0;\n\t\tELSIF clock.ET >= T#100ms THEN\n\t\t\t(* held from here: nothing moves the pump, nothing starts *)\n\t\t\tPumpHomeBusy[cur] := TRUE;\n\t\t\tax_home(ID := ax, CMD := 20);\n\t\t\tIF ax_home.DONE THEN seen_off := FALSE; step := 2; END_IF;\n\t\tEND_IF;\n\tELSIF step = 2 THEN\n\t\tIF NOT GETBIT(NcHomedMask, ax) THEN seen_off := TRUE; END_IF;\n\t\t(* homed where it stands (Endless, velocity mode) the bit may drop and return between two scans *)\n\t\tIF GETBIT(NcHomedMask, ax) AND (seen_off OR clock.ET >= T#300ms) THEN\n\t\t\tstep := 3;\n\t\tELSIF clock.ET >= T#8s THEN\n\t\t\t(* not homed: said, and not tried again until the pump has turned once more *)\n\t\t\tPumpHomeFailed := TRUE;\n\t\t\tpending[cur] := FALSE;\n\t\t\tstep := 0;\n\t\tEND_IF;\n\tELSIF step = 3 AND clock.ET >= T#100ms THEN\n\t\tPumpHomeFailed := FALSE;\n\t\tpending[cur] := FALSE;\n\t\tstep := 0;\n\tEND_IF;\n\tIF step = 0 THEN PumpHomeBusy[cur] := FALSE; END_IF;\nEND_IF;\n\nPumpHoming := FALSE;\nFOR i := 3 TO 7 DO\n\tIF PumpHomeBusy[i] THEN PumpHoming := TRUE; END_IF;\nEND_FOR;"
+   },
+   "documentation": ""
+  }
+ ],
+ "dataTypes": [],
+ "globalVariables": [
+  {
+   "name": "NcHomingActiveW",
+   "type": {
+    "definition": "base-type",
+    "value": "INT"
+   },
+   "location": "",
+   "initialValue": null,
+   "documentation": "kept for source compatibility (RoboCNC homing is EtherCAT-native)",
+   "debug": false,
+   "group": "NC_Link"
+  },
+  {
+   "name": "NcEnabledMask",
+   "type": {
+    "definition": "base-type",
+    "value": "INT"
+   },
+   "location": "",
+   "initialValue": null,
+   "documentation": "per-axis enabled mask from AXES_STATUS b0",
+   "debug": false,
+   "group": "NC_Link"
+  },
+  {
+   "name": "PumpHomeBusy",
+   "type": {
+    "definition": "array",
+    "value": "ARRAY [0..15] OF BOOL",
+    "data": {
+     "baseType": {
+      "definition": "base-type",
+      "value": "BOOL"
+     },
+     "dimensions": [
+      {
+       "dimension": "0..15"
+      }
+     ]
+    }
+   },
+   "location": "",
+   "initialValue": null,
+   "documentation": "PUMP_HOME: this PLC axis is being homed; its commands wait",
+   "debug": false,
+   "group": "NC_Link"
+  },
+  {
+   "name": "PumpHomeFailed",
+   "type": {
+    "definition": "base-type",
+    "value": "BOOL"
+   },
+   "location": "",
+   "initialValue": null,
+   "documentation": "PUMP_HOME: the last pump homing did not finish within 8 s",
+   "debug": false,
+   "group": "NC_Link"
+  },
+  {
+   "name": "NcFaultMask",
+   "type": {
+    "definition": "base-type",
+    "value": "INT"
+   },
+   "location": "",
+   "initialValue": null,
+   "documentation": "per-axis DS402 fault mask from AXES_STATUS b11",
+   "debug": false,
+   "group": "NC_Link"
+  },
+  {
+   "name": "ProgramRunningNum",
+   "type": {
+    "definition": "base-type",
+    "value": "INT"
+   },
+   "location": "",
+   "initialValue": null,
+   "documentation": "loaded program number (reg 1002)",
+   "debug": false,
+   "group": "NC_Link"
+  },
+  {
+   "name": "NcCatalogSeq",
+   "type": {
+    "definition": "base-type",
+    "value": "INT"
+   },
+   "location": "",
+   "initialValue": null,
+   "documentation": "robocnc program catalogue: +1 when the program list changes (RCNC_CATALOG)",
+   "debug": false,
+   "group": "NC_Link"
+  },
+  {
+   "name": "NcProgCount",
+   "type": {
+    "definition": "base-type",
+    "value": "INT"
+   },
+   "location": "",
+   "initialValue": null,
+   "documentation": "how many programs robocnc holds (8000..8999)",
+   "debug": false,
+   "group": "NC_Link"
+  },
+  {
+   "name": "NcProgList",
+   "type": {
+    "definition": "array",
+    "value": "ARRAY [0..99] OF INT",
+    "data": {
+     "baseType": {
+      "definition": "base-type",
+      "value": "INT"
+     },
+     "dimensions": [
+      {
+       "dimension": "0..99"
+      }
+     ]
+    }
+   },
+   "location": "",
+   "initialValue": null,
+   "documentation": "the programs robocnc holds, ascending; NcProgCount of them (the HMI's program picker)",
+   "debug": false,
+   "group": "NC_Link"
+  },
+  {
+   "name": "NcVersionProg",
+   "type": {
+    "definition": "base-type",
+    "value": "INT"
+   },
+   "location": "",
+   "initialValue": null,
+   "documentation": "the program the version list is for (0: none yet)",
+   "debug": false,
+   "group": "NC_Link"
+  },
+  {
+   "name": "NcVersionCount",
+   "type": {
+    "definition": "base-type",
+    "value": "INT"
+   },
+   "location": "",
+   "initialValue": null,
+   "documentation": "its init versions; version 0 is the default <n>.init",
+   "debug": false,
+   "group": "NC_Link"
+  },
+  {
+   "name": "NcVersionWords",
+   "type": {
+    "definition": "array",
+    "value": "ARRAY [0..191] OF INT",
+    "data": {
+     "baseType": {
+      "definition": "base-type",
+      "value": "INT"
+     },
+     "dimensions": [
+      {
+       "dimension": "0..191"
+      }
+     ]
+    }
+   },
+   "location": "",
+   "initialValue": null,
+   "documentation": "the version names, 6 words each, 2 characters a word (high byte first)",
+   "debug": false,
+   "group": "NC_Link"
+  },
+  {
+   "name": "NcVersionActive",
+   "type": {
+    "definition": "base-type",
+    "value": "INT"
+   },
+   "location": "",
+   "initialValue": null,
+   "documentation": "the init version the last program start took",
+   "debug": false,
+   "group": "NC_Link"
+  },
+  {
+   "name": "RefDeclined",
+   "type": {
+    "definition": "base-type",
+    "value": "BOOL"
+   },
+   "location": "",
+   "initialValue": null,
+   "documentation": "the operator cancelled the reference question; asked again only after an emergency stop (or a lost robocnc)",
+   "debug": false,
+   "group": "NC_Link"
+  },
+  {
+   "name": "M_M0_bit",
+   "type": {
+    "definition": "base-type",
+    "value": "BOOL"
+   },
+   "location": "",
+   "documentation": "",
+   "group": "MCodes"
+  },
+  {
+   "name": "M_M1_bit",
+   "type": {
+    "definition": "base-type",
+    "value": "BOOL"
+   },
+   "location": "",
+   "documentation": "",
+   "group": "MCodes"
+  },
+  {
+   "name": "M_M30_bit",
+   "type": {
+    "definition": "base-type",
+    "value": "BOOL"
+   },
+   "location": "",
+   "documentation": "",
+   "group": "MCodes"
+  },
+  {
+   "name": "M_M101_bit",
+   "type": {
+    "definition": "base-type",
+    "value": "BOOL"
+   },
+   "location": "",
+   "documentation": "",
+   "group": "MCodes"
+  },
+  {
+   "name": "M_M201_bit",
+   "type": {
+    "definition": "base-type",
+    "value": "BOOL"
+   },
+   "location": "",
+   "documentation": "",
+   "group": "MCodes"
+  },
+  {
+   "name": "M_M301_bit",
+   "type": {
+    "definition": "base-type",
+    "value": "BOOL"
+   },
+   "location": "",
+   "documentation": "",
+   "group": "MCodes"
+  },
+  {
+   "name": "M_M401_bit",
+   "type": {
+    "definition": "base-type",
+    "value": "BOOL"
+   },
+   "location": "",
+   "documentation": "",
+   "group": "MCodes"
+  },
+  {
+   "name": "M_M851_bit",
+   "type": {
+    "definition": "base-type",
+    "value": "BOOL"
+   },
+   "location": "",
+   "documentation": "",
+   "group": "MCodes"
+  },
+  {
+   "name": "M_M999_bit",
+   "type": {
+    "definition": "base-type",
+    "value": "BOOL"
+   },
+   "location": "",
+   "documentation": "",
+   "group": "MCodes"
+  },
+  {
+   "name": "DevCmdSeq",
+   "type": {
+    "definition": "base-type",
+    "value": "INT"
+   },
+   "location": "",
+   "initialValue": null,
+   "documentation": "HMI developer page mailbox (DEVCNC): DevCmdSeq",
+   "debug": false,
+   "group": "NC_Link"
+  },
+  {
+   "name": "DevCmd",
+   "type": {
+    "definition": "base-type",
+    "value": "INT"
+   },
+   "location": "",
+   "initialValue": null,
+   "documentation": "HMI developer page mailbox (DEVCNC): DevCmd",
+   "debug": false,
+   "group": "NC_Link"
+  },
+  {
+   "name": "DevCmdAxis",
+   "type": {
+    "definition": "base-type",
+    "value": "INT"
+   },
+   "location": "",
+   "initialValue": null,
+   "documentation": "HMI developer page mailbox (DEVCNC): DevCmdAxis",
+   "debug": false,
+   "group": "NC_Link"
+  },
+  {
+   "name": "DevAxisCount",
+   "type": {
+    "definition": "base-type",
+    "value": "INT"
+   },
+   "location": "",
+   "initialValue": null,
+   "documentation": "HMI developer page mailbox (DEVCNC): DevAxisCount",
+   "debug": false,
+   "group": "NC_Link"
+  },
+  {
+   "name": "DevJogAlive",
+   "type": {
+    "definition": "base-type",
+    "value": "INT"
+   },
+   "location": "",
+   "initialValue": null,
+   "documentation": "HMI developer page mailbox (DEVCNC): DevJogAlive",
+   "debug": false,
+   "group": "NC_Link"
+  },
+  {
+   "name": "DevTeachSeq",
+   "type": {
+    "definition": "base-type",
+    "value": "INT"
+   },
+   "location": "",
+   "initialValue": null,
+   "documentation": "HMI developer page mailbox (DEVCNC): DevTeachSeq",
+   "debug": false,
+   "group": "NC_Link"
+  },
+  {
+   "name": "DevTeachId",
+   "type": {
+    "definition": "base-type",
+    "value": "INT"
+   },
+   "location": "",
+   "initialValue": null,
+   "documentation": "HMI developer page mailbox (DEVCNC): DevTeachId",
+   "debug": false,
+   "group": "NC_Link"
+  },
+  {
+   "name": "DevAckSeq",
+   "type": {
+    "definition": "base-type",
+    "value": "INT"
+   },
+   "location": "",
+   "initialValue": null,
+   "documentation": "HMI developer page mailbox (DEVCNC): DevAckSeq",
+   "debug": false,
+   "group": "NC_Link"
+  },
+  {
+   "name": "DevResult",
+   "type": {
+    "definition": "base-type",
+    "value": "INT"
+   },
+   "location": "",
+   "initialValue": null,
+   "documentation": "HMI developer page mailbox (DEVCNC): DevResult",
+   "debug": false,
+   "group": "NC_Link"
+  },
+  {
+   "name": "DevTeachAck",
+   "type": {
+    "definition": "base-type",
+    "value": "INT"
+   },
+   "location": "",
+   "initialValue": null,
+   "documentation": "HMI developer page mailbox (DEVCNC): DevTeachAck",
+   "debug": false,
+   "group": "NC_Link"
+  },
+  {
+   "name": "DevTeachResult",
+   "type": {
+    "definition": "base-type",
+    "value": "INT"
+   },
+   "location": "",
+   "initialValue": null,
+   "documentation": "HMI developer page mailbox (DEVCNC): DevTeachResult",
+   "debug": false,
+   "group": "NC_Link"
+  },
+  {
+   "name": "DevCmdTarget",
+   "type": {
+    "definition": "base-type",
+    "value": "REAL"
+   },
+   "location": "",
+   "initialValue": null,
+   "documentation": "HMI developer page mailbox (DEVCNC): DevCmdTarget",
+   "group": "Pressures"
+  },
+  {
+   "name": "DevCmdVel",
+   "type": {
+    "definition": "base-type",
+    "value": "REAL"
+   },
+   "location": "",
+   "initialValue": null,
+   "documentation": "HMI developer page mailbox (DEVCNC): DevCmdVel",
+   "group": "Pressures"
+  },
+  {
+   "name": "DevCmdAcc",
+   "type": {
+    "definition": "base-type",
+    "value": "REAL"
+   },
+   "location": "",
+   "initialValue": null,
+   "documentation": "HMI developer page mailbox (DEVCNC): DevCmdAcc",
+   "group": "Pressures"
+  },
+  {
+   "name": "DevTeachX",
+   "type": {
+    "definition": "base-type",
+    "value": "REAL"
+   },
+   "location": "",
+   "initialValue": null,
+   "documentation": "HMI developer page mailbox (DEVCNC): DevTeachX",
+   "group": "Pressures"
+  },
+  {
+   "name": "DevTeachY",
+   "type": {
+    "definition": "base-type",
+    "value": "REAL"
+   },
+   "location": "",
+   "initialValue": null,
+   "documentation": "HMI developer page mailbox (DEVCNC): DevTeachY",
+   "group": "Pressures"
+  },
+  {
+   "name": "DevTeachZ",
+   "type": {
+    "definition": "base-type",
+    "value": "REAL"
+   },
+   "location": "",
+   "initialValue": null,
+   "documentation": "HMI developer page mailbox (DEVCNC): DevTeachZ",
+   "group": "Pressures"
+  },
+  {
+   "name": "DevJogDir",
+   "type": {
+    "definition": "array",
+    "value": "ARRAY [0..15] OF INT",
+    "data": {
+     "baseType": {
+      "definition": "base-type",
+      "value": "INT"
+     },
+     "dimensions": [
+      {
+       "dimension": "0..15"
+      }
+     ]
+    }
+   },
+   "location": "",
+   "initialValue": null,
+   "documentation": "HMI developer page mailbox (DEVCNC): DevJogDir, per axis",
+   "debug": false,
+   "group": "NC_Link"
+  },
+  {
+   "name": "DevJogTarget",
+   "type": {
+    "definition": "array",
+    "value": "ARRAY [0..15] OF REAL",
+    "data": {
+     "baseType": {
+      "definition": "base-type",
+      "value": "REAL"
+     },
+     "dimensions": [
+      {
+       "dimension": "0..15"
+      }
+     ]
+    }
+   },
+   "location": "",
+   "initialValue": null,
+   "documentation": "HMI developer page mailbox (DEVCNC): DevJogTarget, per axis",
+   "debug": false,
+   "group": "NC_Link"
+  },
+  {
+   "name": "DevJogVel",
+   "type": {
+    "definition": "array",
+    "value": "ARRAY [0..15] OF REAL",
+    "data": {
+     "baseType": {
+      "definition": "base-type",
+      "value": "REAL"
+     },
+     "dimensions": [
+      {
+       "dimension": "0..15"
+      }
+     ]
+    }
+   },
+   "location": "",
+   "initialValue": null,
+   "documentation": "HMI developer page mailbox (DEVCNC): DevJogVel, per axis",
+   "debug": false,
+   "group": "NC_Link"
+  },
+  {
+   "name": "DevJogAcc",
+   "type": {
+    "definition": "array",
+    "value": "ARRAY [0..15] OF REAL",
+    "data": {
+     "baseType": {
+      "definition": "base-type",
+      "value": "REAL"
+     },
+     "dimensions": [
+      {
+       "dimension": "0..15"
+      }
+     ]
+    }
+   },
+   "location": "",
+   "initialValue": null,
+   "documentation": "HMI developer page mailbox (DEVCNC): DevJogAcc, per axis",
+   "debug": false,
+   "group": "NC_Link"
+  },
+  {
+   "name": "p_owned",
+   "type": {
+    "definition": "array",
+    "value": "ARRAY [1024..2047] OF BOOL",
+    "data": {
+     "baseType": {
+      "definition": "base-type",
+      "value": "BOOL"
+     },
+     "dimensions": [
+      {
+       "dimension": "1024..2047"
+      }
+     ]
+    }
+   },
+   "location": "",
+   "initialValue": null,
+   "documentation": "the P parameters this PLC has written to robocnc (PLC_PRG's flush); PARAM_VERIFY counts them",
+   "debug": false,
+   "group": "NC_Link"
+  },
+  {
+   "name": "seed_done",
+   "type": {
+    "definition": "base-type",
+    "value": "BOOL"
+   },
+   "location": "",
+   "initialValue": null,
+   "documentation": "every parameter this PLC owns has reached robocnc and PARAM_SEED_DONE was told (PLC_PRG); PARAM_VERIFY clears it to send them all again",
+   "debug": false,
+   "group": "NC_Link"
+  },
+  {
+   "name": "ParamsVerified",
+   "type": {
+    "definition": "base-type",
+    "value": "BOOL"
+   },
+   "location": "",
+   "initialValue": null,
+   "documentation": "robocnc holds every parameter this PLC owns (PARAM_VERIFY): a program may start",
+   "debug": false,
+   "group": "NC_Link"
+  },
+  {
+   "name": "ParamsVerifyFailed",
+   "type": {
+    "definition": "base-type",
+    "value": "BOOL"
+   },
+   "location": "",
+   "initialValue": null,
+   "documentation": "robocnc did not get the PLC's parameters back within 10 s of a start request (PARAM_VERIFY): the start is dropped",
+   "debug": false,
+   "group": "NC_Link"
+  },
+  {
+   "name": "NcProgListed",
+   "type": {
+    "definition": "array",
+    "value": "ARRAY [0..6] OF INT",
+    "data": {
+     "baseType": {
+      "definition": "base-type",
+      "value": "INT"
+     },
+     "dimensions": [
+      {
+       "dimension": "0..6"
+      }
+     ]
+    }
+   },
+   "location": "",
+   "initialValue": null,
+   "documentation": "robocnc catalogue: bit i of word i/16 = NcProgList[i] is listed on the operator panel (cfg/programs.json)",
+   "debug": false,
+   "group": "NC_Link"
+  },
+  {
+   "name": "NcProgNames",
+   "type": {
+    "definition": "array",
+    "value": "ARRAY [0..799] OF INT",
+    "data": {
+     "baseType": {
+      "definition": "base-type",
+      "value": "INT"
+     },
+     "dimensions": [
+      {
+       "dimension": "0..799"
+      }
+     ]
+    }
+   },
+   "location": "",
+   "initialValue": null,
+   "documentation": "robocnc catalogue: the programs' names, 8 words each (UTF-8, 2 bytes a word, high first): name i = [8i..8i+7]",
+   "debug": false,
+   "group": "NC_Link"
+  },
+  {
+   "name": "NclPumpZero",
+   "type": {
+    "definition": "array",
+    "value": "ARRAY [0..15] OF REAL",
+    "data": {
+     "baseType": {
+      "definition": "base-type",
+      "value": "REAL"
+     },
+     "dimensions": [
+      {
+       "dimension": "0..15"
+      }
+     ]
+    }
+   },
+   "location": "",
+   "initialValue": "",
+   "documentation": "a PLC axis's zero (pump reset), robocnc units",
+   "debug": false,
+   "group": "robotek_link"
+  },
+  {
+   "name": "NclPumpPos",
+   "type": {
+    "definition": "array",
+    "value": "ARRAY [0..15] OF REAL",
+    "data": {
+     "baseType": {
+      "definition": "base-type",
+      "value": "REAL"
+     },
+     "dimensions": [
+      {
+       "dimension": "0..15"
+      }
+     ]
+    }
+   },
+   "location": "",
+   "initialValue": "",
+   "documentation": "a PLC axis's position as robocnc reports it",
+   "debug": false,
+   "group": "robotek_link"
+  },
+  {
+   "name": "NclLastCmd",
+   "type": {
+    "definition": "array",
+    "value": "ARRAY [0..15] OF INT",
+    "data": {
+     "baseType": {
+      "definition": "base-type",
+      "value": "INT"
+     },
+     "dimensions": [
+      {
+       "dimension": "0..15"
+      }
+     ]
+    }
+   },
+   "location": "",
+   "initialValue": "",
+   "documentation": "the last command sent per PLC axis",
+   "debug": false,
+   "group": "robotek_link"
+  },
+  {
+   "name": "NclMtTarget",
+   "type": {
+    "definition": "array",
+    "value": "ARRAY [0..15] OF REAL",
+    "data": {
+     "baseType": {
+      "definition": "base-type",
+      "value": "REAL"
+     },
+     "dimensions": [
+      {
+       "dimension": "0..15"
+      }
+     ]
+    }
+   },
+   "location": "",
+   "initialValue": "",
+   "documentation": "a PLC axis's \"go to target\" target",
+   "debug": false,
+   "group": "robotek_link"
+  },
+  {
+   "name": "NclMtSeenBusy",
+   "type": {
+    "definition": "array",
+    "value": "ARRAY [0..15] OF BOOL",
+    "data": {
+     "baseType": {
+      "definition": "base-type",
+      "value": "BOOL"
+     },
+     "dimensions": [
+      {
+       "dimension": "0..15"
+      }
+     ]
+    }
+   },
+   "location": "",
+   "initialValue": "",
+   "documentation": "the move was seen running",
+   "debug": false,
+   "group": "robotek_link"
+  },
+  {
+   "name": "NclMtArrived",
+   "type": {
+    "definition": "array",
+    "value": "ARRAY [0..15] OF BOOL",
+    "data": {
+     "baseType": {
+      "definition": "base-type",
+      "value": "BOOL"
+     },
+     "dimensions": [
+      {
+       "dimension": "0..15"
+      }
+     ]
+    }
+   },
+   "location": "",
+   "initialValue": "",
+   "documentation": "the move has arrived",
+   "debug": false,
+   "group": "robotek_link"
+  },
+  {
+   "name": "NclMtSince",
+   "type": {
+    "definition": "array",
+    "value": "ARRAY [0..15] OF TIME",
+    "data": {
+     "baseType": {
+      "definition": "base-type",
+      "value": "TIME"
+     },
+     "dimensions": [
+      {
+       "dimension": "0..15"
+      }
+     ]
+    }
+   },
+   "location": "",
+   "initialValue": "",
+   "documentation": "when the axis's current command was given",
+   "debug": false,
+   "group": "robotek_link"
+  },
+  {
+   "name": "NclCmdPending",
+   "type": {
+    "definition": "array",
+    "value": "ARRAY [0..15] OF BOOL",
+    "data": {
+     "baseType": {
+      "definition": "base-type",
+      "value": "BOOL"
+     },
+     "dimensions": [
+      {
+       "dimension": "0..15"
+      }
+     ]
+    }
+   },
+   "location": "",
+   "initialValue": "",
+   "documentation": "robocnc axis: enable/disable not yet taken",
+   "debug": false,
+   "group": "robotek_link"
+  },
+  {
+   "name": "NclStopCode",
+   "type": {
+    "definition": "base-type",
+    "value": "INT"
+   },
+   "location": "",
+   "initialValue": "99",
+   "documentation": "the code a dropped enable sends: 81 after an emergency stop",
+   "debug": false,
+   "group": "robotek_link"
+  },
+  {
+   "name": "NclRefAskAfterEmergency",
+   "type": {
+    "definition": "base-type",
+    "value": "BOOL"
+   },
+   "location": "",
+   "initialValue": "",
+   "documentation": "an emergency stop was pressed: ask \"Reference the axes?\" again",
+   "debug": false,
+   "group": "robotek_link"
+  },
+  {
+   "name": "NclClock",
+   "type": {
+    "definition": "base-type",
+    "value": "TIME"
+   },
+   "location": "",
+   "initialValue": "",
+   "documentation": "the link's stopwatch, NCL_IN's mt_clock.ET",
+   "debug": false,
+   "group": "robotek_link"
+  },
+  {
+   "name": "NclStartStep",
+   "type": {
+    "definition": "base-type",
+    "value": "INT"
+   },
+   "location": "",
+   "initialValue": "",
+   "documentation": "program start: 0 idle, 1 build sent, 2 run sent",
+   "debug": false,
+   "group": "robotek_link"
+  }
+ ]
+}

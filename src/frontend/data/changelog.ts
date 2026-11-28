@@ -12,6 +12,14 @@ export interface ChangelogEntry {
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    version: '1.16.3',
+    date: '2026-11-28',
+    changes: [
+      'New library robotek_link 1.1.0: the link between a ported Eckelmann dispenser program and robocnc (robocnc in and out, the emergency stop and a lost robocnc, the catalogue, the reference, the program start and stop, the HMI developer page, the override, the parameter check, the pump reset). The machine project keeps only its machine logic and calls it; its settings are PlcAxisPump, PumpUnitDeg and SecondZStageM450.',
+      'The library nc_link is no longer shipped: no machine project uses it.',
+    ],
+  },
+  {
     version: '1.16.2',
     date: '2026-11-28',
     changes: [

@@ -12,6 +12,13 @@ export interface ChangelogEntry {
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    version: '1.16.6',
+    date: '2026-11-30',
+    changes: [
+      'Library robotek_link 1.1.1: its programs no longer list the globals they use (VAR_EXTERNAL); a global is reachable without it. Nothing changes in what the programs do.',
+    ],
+  },
+  {
     version: '1.16.5',
     date: '2026-11-30',
     changes: [

@@ -12,6 +12,13 @@ export interface ChangelogEntry {
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    version: '1.16.5',
+    date: '2026-11-30',
+    changes: [
+      'Library robocnc_link 0.2.0: four blocks for machines with many axes (up to 16). RCNC_READ reads robocnc\'s state and every axis\' position, status and tag in one go per scan; RCNC_MT_LOAD loads one axis\' move (target, speed, acceleration); RCNC_MT_BLOCK sends the commands of all axes as one block; RCNC_WRITE_WORD writes one robocnc word. The existing blocks are unchanged.',
+    ],
+  },
+  {
     version: '1.16.4',
     date: '2026-11-28',
     changes: [

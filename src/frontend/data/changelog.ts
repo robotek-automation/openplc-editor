@@ -12,6 +12,14 @@ export interface ChangelogEntry {
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    version: '1.16.9',
+    date: '2026-12-01',
+    changes: [
+      'Search for Devices no longer lists this PC: the Suite\'s own compile server answered on every network adapter of the PC. With nothing found it says that an MCM20.1 board does not answer a search (type its address).',
+      'The build\'s times start when the build starts: the time a confirmation window waited (an upload to a running PLC) is no longer counted.',
+    ],
+  },
+  {
     version: '1.16.8',
     date: '2026-12-01',
     changes: [

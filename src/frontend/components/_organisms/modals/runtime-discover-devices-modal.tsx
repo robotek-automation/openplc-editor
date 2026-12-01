@@ -139,8 +139,10 @@ const RuntimeDiscoverDevicesModal = () => {
 
         <div className='flex-1 overflow-auto rounded-md border border-neutral-200 dark:border-neutral-800'>
           {devices.length === 0 ? (
-            <div className='flex h-full items-center justify-center text-sm text-neutral-500 dark:text-neutral-400'>
-              {phase === 'scanning' ? 'Waiting for responses...' : 'No devices replied.'}
+            <div className='flex h-full items-center justify-center px-4 text-center text-sm text-neutral-500 dark:text-neutral-400'>
+              {phase === 'scanning'
+                ? 'Waiting for responses...'
+                : 'No devices replied. An MCM20.1 board does not answer a search: type its address (192.168.0.10 on the USB link).'}
             </div>
           ) : (
             <ul className='divide-y divide-neutral-200 dark:divide-neutral-800'>

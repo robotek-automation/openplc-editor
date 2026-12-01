@@ -359,8 +359,10 @@ export const DefaultWorkspaceActivityBar = ({ zoom }: DefaultWorkspaceActivityBa
       ) {
         return false
       }
-      // Every build line carries the time since the build started, so a slow step shows itself.
-      const buildStart = performance.now()
+      // Every build line carries the time since the build started, so a slow step shows itself. It
+      // starts again at "Build process started": the time the save and a confirmation waited is not
+      // the build's.
+      let buildStart = performance.now()
       const elapsed = () => `[${((performance.now() - buildStart) / 1000).toFixed(1)} s]`
       // The build's lines arrive one IPC message each: added in bursts, not one render per line.
       const buildLog = createLogBatcher(addLogs)
@@ -466,6 +468,7 @@ export const DefaultWorkspaceActivityBar = ({ zoom }: DefaultWorkspaceActivityBa
         }
       }
 
+      buildStart = performance.now()
       addLog({ id: crypto.randomUUID(), level: 'info', message: 'Build process started' })
 
       // Auto-publish stability: persist the current publish-register

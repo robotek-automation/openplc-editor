@@ -892,7 +892,15 @@ class MainProcessBridge implements MainIpcModule {
 
       sock.on('error', (err) => finish(err))
 
+      // THIS PC IS NOT A DEVICE: the RoboPLC Suite's own runtime (its compile server, in WSL 1 on
+      // the PC's network) answers on every adapter of this PC; it is never an upload target.
+      const ownAddresses = new Set<string>()
+      for (const list of Object.values(networkInterfaces())) {
+        for (const ifaceInfo of list ?? []) if (ifaceInfo.family === 'IPv4') ownAddresses.add(ifaceInfo.address)
+      }
+
       sock.on('message', (msg, rinfo) => {
+        if (ownAddresses.has(rinfo.address)) return
         let parsed: unknown
         try {
           parsed = JSON.parse(msg.toString('utf-8'))

@@ -540,6 +540,12 @@ const rendererProcessBridge = {
   ): Promise<{ success: boolean; logs?: string | RuntimeLogEntry[]; error?: string }> =>
     ipcRenderer.invoke('runtime:get-logs', ipAddress, minId),
   runtimeClearCredentials: (): Promise<{ success: boolean }> => ipcRenderer.invoke('runtime:clear-credentials'),
+  // the application password asked at start (main: suite-lock.ts)
+  appLockStatus: (): Promise<{ required: boolean; unlocked: boolean }> => ipcRenderer.invoke('app-lock:status'),
+  appUnlock: (password: string): Promise<{ success: boolean; error?: string }> =>
+    ipcRenderer.invoke('app-lock:unlock', password),
+  appChangePassword: (current: string, next: string): Promise<{ success: boolean; error?: string }> =>
+    ipcRenderer.invoke('app-lock:change', current, next),
   runtimeSetBoardPassword: (password: string): Promise<{ success: boolean; error?: string }> =>
     ipcRenderer.invoke('runtime:set-board-password', password),
   runtimeHasBoardPassword: (): Promise<{ success: boolean; set: boolean }> =>

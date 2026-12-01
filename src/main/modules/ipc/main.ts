@@ -28,7 +28,17 @@ import { randomUUID } from 'crypto'
 import dgram from 'dgram'
 import type { IpcMainEvent, IpcMainInvokeEvent } from 'electron'
 import { app, dialog, nativeTheme, safeStorage, shell } from 'electron'
-import { existsSync, readFile, readFileSync, realpathSync, stat, statSync, unwatchFile, watchFile, writeFileSync } from 'fs'
+import {
+  existsSync,
+  readFile,
+  readFileSync,
+  realpathSync,
+  stat,
+  statSync,
+  unwatchFile,
+  watchFile,
+  writeFileSync,
+} from 'fs'
 import { unlink, writeFile } from 'fs/promises'
 import type { IncomingHttpHeaders, IncomingMessage } from 'http'
 import https from 'https'
@@ -61,6 +71,7 @@ import { SimulatorModule } from '../../../backend/shared/simulator/simulator-mod
 import { ModbusFunctionCode } from '../../../backend/shared/simulator/types'
 import { VirtualSerialPort } from '../../../backend/shared/simulator/virtual-serial-port'
 import { CHECKPOINT_FINGERPRINT_FILE } from '../../../backend/shared/utils/PLC/resolve-checkpoints'
+import { suiteLock } from '../suite-lock'
 
 class MainProcessBridge implements MainIpcModule {
   ipcMain
@@ -1100,6 +1111,11 @@ class MainProcessBridge implements MainIpcModule {
     this.registerHandle('runtime:clear-credentials', this.handleRuntimeClearCredentials)
     this.registerHandle('runtime:set-board-password', this.handleRuntimeSetBoardPassword)
     this.registerHandle('runtime:has-board-password', this.handleRuntimeHasBoardPassword)
+    this.registerHandle('app-lock:status', () => suiteLock.status())
+    this.registerHandle('app-lock:unlock', (_e: IpcMainInvokeEvent, password: string) => suiteLock.unlock(password))
+    this.registerHandle('app-lock:change', (_e: IpcMainInvokeEvent, current: string, next: string) =>
+      suiteLock.change(current, next),
+    )
     this.registerHandle('runtime:check-board-password', this.handleRuntimeCheckBoardPassword)
     this.registerHandle('runtime:remember-board-password', this.handleRuntimeRememberBoardPassword)
     this.registerHandle('runtime:use-remembered-board-password', this.handleRuntimeUseRememberedBoardPassword)

@@ -51,4 +51,13 @@ export interface SystemPort {
    * Web: logs via console or remote logging service.
    */
   log(level: 'info' | 'error', message: string): void
+
+  /**
+   * The application password asked at start (RoboPLC Suite), not a board's. Optional: a platform
+   * without one leaves them out and nothing is asked.
+   * Editor: the main process keeps only its hash (suite-lock.ts).
+   */
+  appLockStatus?(): Promise<{ required: boolean; unlocked: boolean }>
+  appUnlock?(password: string): Promise<{ success: boolean; error?: string }>
+  appChangePassword?(current: string, next: string): Promise<{ success: boolean; error?: string }>
 }

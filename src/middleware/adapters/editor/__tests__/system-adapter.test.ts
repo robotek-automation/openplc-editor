@@ -15,6 +15,9 @@ beforeEach(() => {
     setStoreValue: jest.fn(),
     openExternalLinkAccelerator: jest.fn().mockResolvedValue({ success: true }),
     log: jest.fn(),
+    appLockStatus: jest.fn().mockResolvedValue({ required: true, unlocked: false }),
+    appUnlock: jest.fn().mockResolvedValue({ success: true }),
+    appChangePassword: jest.fn().mockResolvedValue({ success: false, error: 'The current password is wrong' }),
   } as unknown as typeof window.bridge
 
   adapter = createEditorSystemAdapter()
@@ -67,5 +70,18 @@ describe('log', () => {
 
     adapter.log('error', 'error message')
     expect(window.bridge.log).toHaveBeenCalledWith('error', 'error message')
+  })
+})
+
+describe('the application password', () => {
+  it('delegates status, unlock and change to the bridge', async () => {
+    expect(await adapter.appLockStatus?.()).toEqual({ required: true, unlocked: false })
+    expect(await adapter.appUnlock?.('typed')).toEqual({ success: true })
+    expect(window.bridge.appUnlock).toHaveBeenCalledWith('typed')
+    expect(await adapter.appChangePassword?.('old one', 'new one')).toEqual({
+      success: false,
+      error: 'The current password is wrong',
+    })
+    expect(window.bridge.appChangePassword).toHaveBeenCalledWith('old one', 'new one')
   })
 })

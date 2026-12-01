@@ -1,6 +1,6 @@
 import { ReactNode, useEffect, useState } from 'react'
 
-import { useAccelerator, useRuntime } from '../../../../middleware/shared/providers'
+import { useAccelerator, useRuntime, useSystem } from '../../../../middleware/shared/providers'
 import {
   onOpenSettingsRequest,
   setAutoRelogin,
@@ -19,7 +19,9 @@ import { Modal, ModalContent, ModalTitle } from '../../_molecules/modal'
 
 const Section = ({ title, children }: { title: string; children: ReactNode }) => (
   <div className='flex flex-col gap-3'>
-    <span className='text-xs font-semibold uppercase tracking-wide text-neutral-500 dark:text-neutral-400'>{title}</span>
+    <span className='text-xs font-semibold uppercase tracking-wide text-neutral-500 dark:text-neutral-400'>
+      {title}
+    </span>
     {children}
   </div>
 )
@@ -51,6 +53,84 @@ const Toggle = ({
  * logged in asks before its online change. Console: verbose build output, a fresh console per
  * build. Connection: dev mode (the board password kept, encrypted for this Windows user).
  */
+/** The application password (asked at start): the current one, then the new one twice. */
+const AppPasswordSection = () => {
+  const system = useSystem()
+  const [current, setCurrent] = useState('')
+  const [next, setNext] = useState('')
+  const [again, setAgain] = useState('')
+  const [message, setMessage] = useState<{ ok: boolean; text: string } | null>(null)
+  if (!system.appChangePassword) return null
+  const field = 'h-7 w-full rounded border border-neutral-300 bg-transparent px-2 text-sm dark:border-neutral-700'
+  const change = async () => {
+    if (!current || !next || !system.appChangePassword) return
+    if (next !== again) {
+      setMessage({ ok: false, text: 'The new passwords differ' })
+      return
+    }
+    const r = await system.appChangePassword(current, next).catch(() => ({ success: false, error: 'No answer' }))
+    if (r.success) {
+      setCurrent('')
+      setNext('')
+      setAgain('')
+    }
+    setMessage(r.success ? { ok: true, text: 'Password changed' } : { ok: false, text: r.error || 'Not changed' })
+  }
+  return (
+    <Section title='Suite password'>
+      <span className='text-xs text-neutral-600 dark:text-neutral-400'>
+        Asked when the Suite opens. Not the board password: that one is typed to connect.
+      </span>
+      <input
+        type='password'
+        autoComplete='off'
+        aria-label='Current password'
+        placeholder='Current password'
+        value={current}
+        onChange={(e) => setCurrent(e.target.value)}
+        className={field}
+      />
+      <input
+        type='password'
+        autoComplete='off'
+        aria-label='New password'
+        placeholder='New password (6 characters or more)'
+        value={next}
+        onChange={(e) => setNext(e.target.value)}
+        className={field}
+      />
+      <input
+        type='password'
+        autoComplete='off'
+        aria-label='New password again'
+        placeholder='New password again'
+        value={again}
+        onChange={(e) => setAgain(e.target.value)}
+        className={field}
+      />
+      <div className='flex items-center gap-3'>
+        <button
+          type='button'
+          onClick={() => void change()}
+          disabled={!current || !next}
+          className='h-7 rounded-md bg-brand px-3 text-xs font-medium text-white hover:bg-brand-medium-dark disabled:opacity-50'
+        >
+          Change password
+        </button>
+        {message && (
+          <span
+            className={
+              message.ok ? 'text-xs text-green-600 dark:text-green-400' : 'text-xs text-red-600 dark:text-red-400'
+            }
+          >
+            {message.text}
+          </span>
+        )}
+      </div>
+    </Section>
+  )
+}
+
 const SettingsModal = () => {
   const accelerator = useAccelerator()
   const runtime = useRuntime()
@@ -110,8 +190,8 @@ const SettingsModal = () => {
             <span>
               <span className='font-medium'>Live values update period (s)</span>
               <span className='mt-1 block text-xs text-neutral-600 dark:text-neutral-400'>
-                How often the values in the code are read while logged in, {LIVE_PERIOD_MIN} to {LIVE_PERIOD_MAX}{' '}
-                s; 1.0 by default. A shorter period loads the PLC&apos;s debug channel more.
+                How often the values in the code are read while logged in, {LIVE_PERIOD_MIN} to {LIVE_PERIOD_MAX} s; 1.0
+                by default. A shorter period loads the PLC&apos;s debug channel more.
               </span>
             </span>
           </label>
@@ -152,6 +232,8 @@ const SettingsModal = () => {
             onChange={(value) => setDevMode(value, () => runtime.forgetBoardPasswords?.())}
           />
         </Section>
+
+        <AppPasswordSection />
 
         <div className='flex justify-end'>
           <button

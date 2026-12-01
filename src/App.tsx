@@ -23,6 +23,7 @@ import { useEffect } from 'react'
 
 import { setPythonLspWorkerUrl } from './frontend/components/_features/[workspace]/editor/monaco/python-lsp'
 import { AppLayout } from './frontend/components/_templates/app-layout'
+import { AppLockGate } from './frontend/components/_templates/app-lock-gate'
 import { StartScreen } from './frontend/screens/start-screen'
 import { WorkspaceScreen } from './frontend/screens/workspace-screen'
 import { startBrandSweep } from './frontend/services/brand-sweep'
@@ -108,7 +109,9 @@ export default function App() {
 
   return (
     <PlatformProvider ports={editorPorts}>
-      <AppLayout>{path === '' ? <StartScreen /> : <WorkspaceScreen />}</AppLayout>
+      <AppLockGate>
+        <AppLayout>{path === '' ? <StartScreen /> : <WorkspaceScreen />}</AppLayout>
+      </AppLockGate>
     </PlatformProvider>
   )
 }

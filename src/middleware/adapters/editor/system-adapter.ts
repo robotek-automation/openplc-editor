@@ -11,6 +11,7 @@
  *   - app:store-set           (send)
  *   - open-external-link      (invoke)
  *   - util:log                (send)
+ *   - app-lock:status / app-lock:unlock / app-lock:change (invoke)
  */
 
 import type { SystemPort } from '../../shared/ports/system-port'
@@ -36,6 +37,18 @@ export function createEditorSystemAdapter(): SystemPort {
 
     log(level: 'info' | 'error', message: string): void {
       window.bridge.log(level, message)
+    },
+
+    appLockStatus() {
+      return window.bridge.appLockStatus()
+    },
+
+    appUnlock(password: string) {
+      return window.bridge.appUnlock(password)
+    },
+
+    appChangePassword(current: string, next: string) {
+      return window.bridge.appChangePassword(current, next)
     },
   }
 }

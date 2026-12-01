@@ -12,6 +12,14 @@ export interface ChangelogEntry {
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    version: '1.16.7',
+    date: '2026-12-01',
+    changes: [
+      'The Suite asks for its own password when it opens. Change it in Settings > Suite password (the current one, then the new one twice); only its hash is kept, and an update keeps it. It is not the board password, which is still typed to connect and, in dev mode, kept encrypted and never shown.',
+      'The Suite logs in to its own runtime with a new internal account; an install with the old one is moved over when it starts.',
+    ],
+  },
+  {
     version: '1.16.6',
     date: '2026-11-30',
     changes: [

@@ -9,10 +9,10 @@ import { MinusIcon } from '../../../../../../assets/icons/interface/Minus'
 import { PlusIcon } from '../../../../../../assets/icons/interface/Plus'
 import { RefreshIcon } from '../../../../../../assets/icons/interface/Refresh'
 import { boardSelectors, pinSelectors } from '../../../../../../hooks/use-store-selectors'
-import { useDevMode } from '../../../../../../services/editor-settings'
 import { connectToRuntime } from '../../../../../../services/runtime-connect'
 import { useOpenPLCStore } from '../../../../../../store'
 import type { RuntimeConnection } from '../../../../../../store/slices/device/types'
+import { brand } from '../../../../../../utils/brand'
 import { cn } from '../../../../../../utils/cn'
 import { resolveDebugBuild } from '../../../../../../utils/debug-attach'
 import { isOpenPLCRuntimeTarget, isSimulatorTarget } from '../../../../../../utils/device'
@@ -20,7 +20,6 @@ import { Checkbox } from '../../../../../_atoms/checkbox'
 import { DropdownSearchInput } from '../../../../../_atoms/dropdown-search-input'
 import { Label } from '../../../../../_atoms/label'
 import { Select, SelectContent, SelectItem, SelectTrigger } from '../../../../../_atoms/select'
-import { brand } from '../../../../../../utils/brand'
 import TableActions from '../../../../../_atoms/table-actions'
 import { EtherCATStats } from '../../../../../_molecules/ethercat-stats'
 import { Modal, ModalContent, ModalFooter, ModalHeader, ModalTitle } from '../../../../../_molecules/modal'
@@ -63,12 +62,10 @@ const Board = memo(function () {
   const runtimeIpAddress = useOpenPLCStore((state) => state.deviceDefinitions.configuration.runtimeIpAddress || '')
   const connectionStatus = useOpenPLCStore((state) => state.runtimeConnection.connectionStatus)
 
-  // THE BOARD PASSWORD (MCM20.1): the board's root password, typed to connect. It is handed to the
-  // main process for this connection only -- never saved in the project or anywhere else -- and
-  // its sole use is the upload's deploy step. The field is cleared once it is handed over.
+  // THE BOARD PASSWORD (MCM20.1): the board's root password. Connect uses the one kept for this
+  // board, else the board default; one typed here (after a refusal, or for a board with its own) is
+  // kept for good, encrypted for this Windows user, and never shown. Never in the project.
   const needsBoardPassword = (deviceBoard || '').startsWith('MCM20.1')
-  // Dev mode (File > Settings): a password kept for this board lets Connect go without typing it.
-  const devMode = useDevMode()
   const [boardPassword, setBoardPassword] = useState('')
   const [boardPasswordSet, setBoardPasswordSet] = useState(false)
   useEffect(() => {
@@ -366,7 +363,7 @@ const Board = memo(function () {
       // Disconnect - global polling hook will handle resetting failure counter
       setRuntimeJwtToken(null)
       setRuntimeConnectionStatus('disconnected')
-      await runtime.clearCredentials()   // also forgets the board password
+      await runtime.clearCredentials() // also forgets the board password
       setBoardPasswordSet(false)
       return
     }
@@ -375,7 +372,7 @@ const Board = memo(function () {
       return
     }
     // The shared connect path (services/runtime-connect.ts): the same one Login uses when not
-    // connected. In dev mode a password typed here is kept for the next connection.
+    // connected. A password typed here is kept for this board once it connects.
     const typed = boardPassword
     const result = await connectToRuntime(runtime, typed ? { boardPassword: typed } : {})
     if (typed) setBoardPassword('')
@@ -564,9 +561,7 @@ const Board = memo(function () {
                     placeholder={
                       boardPasswordSet
                         ? 'entered for this connection'
-                        : devMode
-                          ? "the board's root password (dev mode: kept, encrypted, for the next connection)"
-                          : "the board's root password (needed to upload, never saved)"
+                        : 'empty: the kept or default one; a board with its own: type it once (kept, never shown)'
                     }
                     className='flex h-[30px] min-w-0 flex-1 items-center justify-between gap-1 rounded-md border border-neutral-100 bg-white px-2 py-1 font-caption text-cp-sm font-medium text-neutral-850 outline-none focus:border-brand-medium-dark dark:border-neutral-850 dark:bg-neutral-950 dark:text-neutral-300'
                   />
@@ -576,14 +571,7 @@ const Board = memo(function () {
                 <button
                   type='button'
                   onClick={handleConnectToRuntime}
-                  disabled={
-                    connectionStatus === 'connecting' ||
-                    (connectionStatus !== 'connected' &&
-                      needsBoardPassword &&
-                      !boardPassword &&
-                      !boardPasswordSet &&
-                      !devMode)
-                  }
+                  disabled={connectionStatus === 'connecting'}
                   className='h-[30px] rounded-md bg-brand px-4 py-1 font-caption text-cp-sm font-medium text-white hover:bg-brand-medium-dark disabled:opacity-50'
                 >
                   {connectionStatus === 'connecting'
@@ -616,8 +604,8 @@ const Board = memo(function () {
                     onCheckedChange={(checked) => setDebugBuild(checked === true)}
                   />
                   <p className='text-xs text-neutral-600 dark:text-neutral-400'>
-                    The Debugger can then connect to the running program and set breakpoints without a
-                    download, even after a reboot. Off: a release build, which cannot be halted.
+                    The Debugger can then connect to the running program and set breakpoints without a download, even
+                    after a reboot. Off: a release build, which cannot be halted.
                   </p>
                 </div>
               )}

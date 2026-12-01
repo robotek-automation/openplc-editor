@@ -21,7 +21,7 @@ import { useDebugPolling } from '../../../hooks/useDebugPolling'
 import { useDebugSession } from '../../../hooks/useDebugSession'
 import { useRunControlSync } from '../../../hooks/useRunControl'
 import { useCodeViewPending } from '../../../services/code-view-edits'
-import { isAutoRelogin, isClearConsoleOnBuild, isConfirmOnlineChange, isDevMode } from '../../../services/editor-settings'
+import { isAutoRelogin, isClearConsoleOnBuild, isConfirmOnlineChange } from '../../../services/editor-settings'
 import { releaseForces } from '../../../services/forcing'
 import { checkBoardPassword, connectToRuntime, needsBoardPassword } from '../../../services/runtime-connect'
 import { executeSaveProject } from '../../../services/save-actions'
@@ -1199,11 +1199,11 @@ export const DefaultWorkspaceActivityBar = ({ zoom }: DefaultWorkspaceActivityBa
     return response === 0 ? 'deploy' : 'cancel'
   }
 
-  /** Connect to the board's runtime for Login: dev mode's kept password first, else ask for the
-   *  address and the board password (services/runtime-connect.ts does the rest). */
+  /** Connect to the board's runtime for Login: the board password kept for this board (else the
+   *  board default) first, else ask for the address and the password (services/runtime-connect.ts). */
   const ensureRuntimeConnection = useCallback(async (): Promise<boolean> => {
     const { consoleActions } = useOpenPLCStore.getState()
-    if (isDevMode()) {
+    {
       const r = await connectToRuntime(runtime)
       if (r.ok) return true
     }

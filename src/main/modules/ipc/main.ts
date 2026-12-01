@@ -794,20 +794,30 @@ class MainProcessBridge implements MainIpcModule {
     }
   }
 
+  /** The password kept for this board, else the board default the Suite's launcher hands over
+   *  (ROBOPLC_BOARD_DEFAULT_PASSWORD): a new board connects without typing anything. */
   handleRuntimeUseRememberedBoardPassword = (_event: IpcMainInvokeEvent, ip: string) => {
     const enc = this.readBoardPasswords()[ip]
-    if (!enc || !safeStorage.isEncryptionAvailable()) return { success: true, found: false }
-    try {
-      this.boardPassword = safeStorage.decryptString(Buffer.from(enc, 'base64'))
-      return { success: true, found: true }
-    } catch {
-      return { success: true, found: false }
+    if (enc && safeStorage.isEncryptionAvailable()) {
+      try {
+        this.boardPassword = safeStorage.decryptString(Buffer.from(enc, 'base64'))
+        return { success: true, found: true }
+      } catch {
+        // unreadable (another user, another PC): the default below
+      }
     }
+    const fallback = process.env.ROBOPLC_BOARD_DEFAULT_PASSWORD || ''
+    if (!fallback) return { success: true, found: false }
+    this.boardPassword = fallback
+    return { success: true, found: true }
   }
 
-  handleRuntimeForgetBoardPasswords = (_event: IpcMainInvokeEvent) => {
+  handleRuntimeForgetBoardPasswords = (_event: IpcMainInvokeEvent, ip: string) => {
     try {
-      if (existsSync(this.boardPasswordFile())) writeFileSync(this.boardPasswordFile(), '{}', { mode: 0o600 })
+      const all = this.readBoardPasswords()
+      if (typeof ip !== 'string' || !(ip in all)) return { success: true }
+      delete all[ip]
+      writeFileSync(this.boardPasswordFile(), JSON.stringify(all), { mode: 0o600 })
       return { success: true }
     } catch (error) {
       return { success: false, error: getErrorMessage(error) }

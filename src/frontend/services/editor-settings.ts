@@ -1,9 +1,6 @@
 /**
  * Editor settings kept per user (File > Settings), not in the project.
  *
- *   devMode              default off. On, the board password used for a connection is kept,
- *                        encrypted for this OS user (the main process, Electron safeStorage), and
- *                        Connect / Login reuse it without asking. Off, every kept password is deleted.
  *   verbose              default off. Off, the console shows the build's steps, warnings and
  *                        errors; the detail (each compiler command, plugin states, tool checks) is
  *                        kept as debug lines and shown when it is switched on.
@@ -53,7 +50,6 @@ function booleanSetting(key: string, defaultValue: boolean) {
   }
 }
 
-const devMode = booleanSetting('oplc.settings.dev-mode', false)
 const verbose = booleanSetting('oplc.settings.verbose', false)
 const confirmOnlineChange = booleanSetting('oplc.settings.confirm-online-change', true)
 const clearConsoleOnBuild = booleanSetting('oplc.settings.clear-console-on-build', false)
@@ -67,14 +63,6 @@ export function requestOpenSettings(): void {
 export function onOpenSettingsRequest(listener: () => void): () => void {
   openRequests.add(listener)
   return () => openRequests.delete(listener)
-}
-
-export const isDevMode = devMode.get
-export const useDevMode = devMode.use
-/** Switch dev mode; `forget` runs when it goes off (deletes the kept board passwords). */
-export function setDevMode(value: boolean, forget?: () => unknown): void {
-  devMode.set(value)
-  if (!value) void forget?.()
 }
 
 export const isVerbose = verbose.get

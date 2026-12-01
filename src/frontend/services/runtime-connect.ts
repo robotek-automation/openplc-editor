@@ -12,7 +12,6 @@
 import type { RuntimePort } from '../../middleware/shared/ports/runtime-port'
 import { openPLCStoreBase } from '../store'
 import { validateRuntimeVersion } from '../utils/device'
-import { isDevMode } from './editor-settings'
 
 export type ConnectResult = { ok: true } | { ok: false; reason: string }
 
@@ -45,7 +44,10 @@ export function needsBoardPassword(deviceBoard: string | undefined): boolean {
   return (deviceBoard || '').startsWith('MCM20.1')
 }
 
-export async function connectToRuntime(runtime: RuntimePort, req: { boardPassword?: string } = {}): Promise<ConnectResult> {
+export async function connectToRuntime(
+  runtime: RuntimePort,
+  req: { boardPassword?: string } = {},
+): Promise<ConnectResult> {
   const state = openPLCStoreBase.getState()
   const { deviceActions, modalActions } = state
   const { runtimeIpAddress: ip, deviceBoard } = state.deviceDefinitions.configuration
@@ -59,7 +61,8 @@ export async function connectToRuntime(runtime: RuntimePort, req: { boardPasswor
         return { ok: false, reason: r.error ?? 'the board password was not taken' }
       }
     } else if (!(await runtime.hasBoardPassword())) {
-      const kept = isDevMode() && (await runtime.useRememberedBoardPassword?.(ip))
+      // the password kept for this board, else the board default (main process)
+      const kept = await runtime.useRememberedBoardPassword?.(ip)
       if (!kept) return { ok: false, reason: "enter the board's password" }
     }
   }
@@ -119,7 +122,8 @@ export async function connectToRuntime(runtime: RuntimePort, req: { boardPasswor
     return checked
   }
 
-  if (req.boardPassword && isDevMode()) void runtime.rememberBoardPassword?.(ip)
+  // a password typed for this board is kept for good (encrypted for this Windows user, never shown)
+  if (req.boardPassword) void runtime.rememberBoardPassword?.(ip)
   return { ok: true }
 }
 
@@ -137,9 +141,14 @@ export async function checkBoardPassword(runtime: RuntimePort): Promise<ConnectR
   // step that needs it (the upload's deploy, the Start), as before.
   if (r.success || !/refused/i.test(r.error ?? '')) return { ok: true }
   await runtime.setBoardPassword('')
-  if (isDevMode()) void runtime.forgetBoardPasswords?.()
+  void runtime.forgetBoardPasswords?.(ip) // this board's kept one only: it changed
   const reason =
     "the board refused the board password: enter the board's root password again (board settings, under IP Address)"
-  await ask('Board password', 'The board refused the board password. Enter the board\'s root password again in the board settings (under IP Address) and connect again.', ['OK'], 'error')
+  await ask(
+    'Board password',
+    "The board refused the board password. Enter the board's root password again in the board settings (under IP Address) and connect again.",
+    ['OK'],
+    'error',
+  )
   return { ok: false, reason }
 }

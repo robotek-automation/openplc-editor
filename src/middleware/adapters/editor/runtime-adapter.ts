@@ -170,8 +170,8 @@ export function createEditorRuntimeAdapter(getIpAddress: () => string): RuntimeP
       return !!r?.found
     },
 
-    async forgetBoardPasswords() {
-      return window.bridge.runtimeForgetBoardPasswords()
+    async forgetBoardPasswords(ip: string) {
+      return window.bridge.runtimeForgetBoardPasswords(ip)
     },
 
     onTokenRefreshed(callback: (newToken: string) => void): Unsubscribe {

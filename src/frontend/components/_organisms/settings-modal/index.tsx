@@ -1,17 +1,15 @@
 import { ReactNode, useEffect, useState } from 'react'
 
-import { useAccelerator, useRuntime, useSystem } from '../../../../middleware/shared/providers'
+import { useAccelerator, useSystem } from '../../../../middleware/shared/providers'
 import {
   onOpenSettingsRequest,
   setAutoRelogin,
   setClearConsoleOnBuild,
   setConfirmOnlineChange,
-  setDevMode,
   setVerbose,
   useAutoRelogin,
   useClearConsoleOnBuild,
   useConfirmOnlineChange,
-  useDevMode,
   useVerbose,
 } from '../../../services/editor-settings'
 import { LIVE_PERIOD_MAX, LIVE_PERIOD_MIN, setLivePeriod, useLivePeriod } from '../../../services/live-values'
@@ -51,7 +49,7 @@ const Toggle = ({
  *
  * Online: the live values' read period (it was in the floating bar), and whether a build while
  * logged in asks before its online change. Console: verbose build output, a fresh console per
- * build. Connection: dev mode (the board password kept, encrypted for this Windows user).
+ * build. The board password is kept per board by the connection itself (services/runtime-connect).
  */
 /** The application password (asked at start): the current one, then the new one twice. */
 const AppPasswordSection = () => {
@@ -133,8 +131,6 @@ const AppPasswordSection = () => {
 
 const SettingsModal = () => {
   const accelerator = useAccelerator()
-  const runtime = useRuntime()
-  const devMode = useDevMode()
   const verbose = useVerbose()
   const confirmOnline = useConfirmOnlineChange()
   const clearOnBuild = useClearConsoleOnBuild()
@@ -221,15 +217,6 @@ const SettingsModal = () => {
             help='Each build starts with an empty console.'
             checked={clearOnBuild}
             onChange={setClearConsoleOnBuild}
-          />
-        </Section>
-
-        <Section title='Connection'>
-          <Toggle
-            label='Dev mode'
-            help='Keep the board password of the last connection (encrypted for this Windows user) and use it again when you Connect or Log in, without asking. Off by default; switching it off deletes every kept password. Leave it off on a PC that other people use.'
-            checked={devMode}
-            onChange={(value) => setDevMode(value, () => runtime.forgetBoardPasswords?.())}
           />
         </Section>
 

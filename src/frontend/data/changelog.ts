@@ -12,6 +12,13 @@ export interface ChangelogEntry {
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    version: '1.16.8',
+    date: '2026-12-01',
+    changes: [
+      'Connecting to a board needs no typing when it has the default board password. A board with its own: type it once; it is kept for that board for good (encrypted for this Windows user, never shown). A board that refuses its kept password asks again. Dev mode is gone from Settings.',
+    ],
+  },
+  {
     version: '1.16.7',
     date: '2026-12-01',
     changes: [

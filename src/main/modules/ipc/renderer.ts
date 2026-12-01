@@ -556,8 +556,8 @@ const rendererProcessBridge = {
     ipcRenderer.invoke('runtime:remember-board-password', ip),
   runtimeUseRememberedBoardPassword: (ip: string): Promise<{ success: boolean; found: boolean }> =>
     ipcRenderer.invoke('runtime:use-remembered-board-password', ip),
-  runtimeForgetBoardPasswords: (): Promise<{ success: boolean; error?: string }> =>
-    ipcRenderer.invoke('runtime:forget-board-passwords'),
+  runtimeForgetBoardPasswords: (ip: string): Promise<{ success: boolean; error?: string }> =>
+    ipcRenderer.invoke('runtime:forget-board-passwords', ip),
   runtimeGetSerialPorts: (
     ipAddress: string,
   ): Promise<{ success: boolean; ports?: Array<{ device: string; description?: string }>; error?: string }> =>

@@ -2,7 +2,7 @@
  "formatVersion": 1,
  "manifest": {
   "name": "robocnc_link",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "namespace": "robocnc_link",
   "functions": [],
   "functionBlocks": [],
@@ -1232,7 +1232,7 @@
   },
   {
    "name": "RCNC_READ",
-   "code": "#include <robocnc_link.h>\n\nvoid setup() {}\n\nvoid loop() {\n    uint16_t m[16], s[22], p[32], st[16], tg[16];\n    if (rcnc_read_input_regs(1000, 16, m) != 0 || rcnc_read_input_regs(1151, 22, s) != 0 ||\n        rcnc_read_input_regs(0, 32, p) != 0 || rcnc_read_input_regs(900, 16, st) != 0 ||\n        rcnc_read_input_regs(1350, 16, tg) != 0) {\n        LINK_OK = (IEC_BOOL)0;\n        return;\n    }\n    MACHINE_STATUS = (IEC_INT)(int16_t)m[0];\n    DRIVES_CONNECTED = (IEC_BOOL)(m[15] != 0);\n    INIT_STATUS = (IEC_INT)(int16_t)s[0];\n    TOOL_NO = (IEC_INT)(int16_t)s[21];\n    HOME_ALL_STATE = (IEC_INT)(int16_t)s[7];\n    for (int i = 0; i < 16; i++) {\n        uint32_t bits = ((uint32_t)p[2 * i + 1] << 16) | p[2 * i];\n        float f;\n        memcpy(&f, &bits, sizeof(f));\n        POS[i] = f;\n        STATUS[i] = (IEC_WORD)st[i];\n        TAG[i] = (IEC_INT)(int16_t)tg[i];\n    }\n    LINK_OK = (IEC_BOOL)1;\n}",
+   "code": "#include <robocnc_link.h>\n\nvoid setup() {}\n\nvoid loop() {\n    uint16_t m[16], s[22], p[32], st[16], tg[16], kp[51];\n    if (rcnc_read_input_regs(1000, 16, m) != 0 || rcnc_read_input_regs(1151, 22, s) != 0 ||\n        rcnc_read_input_regs(0, 32, p) != 0 || rcnc_read_input_regs(900, 16, st) != 0 ||\n        rcnc_read_input_regs(1350, 16, tg) != 0 || rcnc_read_input_regs(1800, 51, kp) != 0) {\n        LINK_OK = (IEC_BOOL)0;\n        return;\n    }\n    MACHINE_STATUS = (IEC_INT)(int16_t)m[0];\n    DRIVES_CONNECTED = (IEC_BOOL)(m[15] != 0);\n    INIT_STATUS = (IEC_INT)(int16_t)s[0];\n    TOOL_NO = (IEC_INT)(int16_t)s[21];\n    HOME_ALL_STATE = (IEC_INT)(int16_t)s[7];\n    for (int i = 0; i < 16; i++) {\n        uint32_t bits = ((uint32_t)p[2 * i + 1] << 16) | p[2 * i];\n        float f;\n        memcpy(&f, &bits, sizeof(f));\n        POS[i] = f;\n        STATUS[i] = (IEC_WORD)st[i];\n        TAG[i] = (IEC_INT)(int16_t)tg[i];\n        KEEP[i] = (IEC_WORD)kp[i];\n    }\n    KEEP_ON = (IEC_BOOL)(kp[50] != 0);\n    LINK_OK = (IEC_BOOL)1;\n}",
    "variables": [
     {
      "name": "LINK_OK",
@@ -1374,9 +1374,44 @@
      "initialValue": null,
      "documentation": "",
      "debug": false
+    },
+    {
+     "name": "KEEP",
+     "class": "output",
+     "type": {
+      "definition": "array",
+      "value": "ARRAY[0..15] OF WORD",
+      "data": {
+       "baseType": {
+        "definition": "base-type",
+        "value": "WORD"
+       },
+       "dimensions": [
+        {
+         "dimension": "0..15"
+        }
+       ]
+      }
+     },
+     "location": "",
+     "initialValue": null,
+     "documentation": "",
+     "debug": false
+    },
+    {
+     "name": "KEEP_ON",
+     "class": "output",
+     "type": {
+      "definition": "base-type",
+      "value": "BOOL"
+     },
+     "location": "",
+     "initialValue": null,
+     "documentation": "",
+     "debug": false
     }
    ],
-   "documentation": "RCNC_READ - what a machine program reads from robocnc, once per scan, for up to 16 axes.\n   FC4 input registers (robocnc docs/reference/plc_contract.md):\n     MACHINE_STATUS 1000, DRIVE_CONNECTED 1015, INIT_STATUS 1151, HOME_ALL_STATE 1158\n       (0 idle, 1 running, 2 done, 3 failed), ACTIVE_TOOL_NO 1172,\n     POSIN 0 + 2*axis (REAL lo-word-first), AXES_STATUS 900 + axis\n       (b0 enabled, b1 homed, b2 motion done), AXIS_ID_TAG 1350 + axis (robocnc 1.6.0).\n   POS / STATUS / TAG are indexed by robocnc axis = the axis' EtherCAT address (bus_pos), the\n   order RoboStudio sets. TAG is the axis_id the axis carries there (-1 = none): the machine's\n   own axis number, by which the program finds each of its axes. Axes the machine does not\n   have read as zero.\n   LINK_OK is FALSE when a read failed; the outputs then keep their last values.\n   EN is the implicit IEC 61131-3 enable pin -- do not re-test EN."
+   "documentation": "RCNC_READ - what a machine program reads from robocnc, once per scan, for up to 16 axes.\n   FC4 input registers (robocnc docs/reference/plc_contract.md):\n     MACHINE_STATUS 1000, DRIVE_CONNECTED 1015, INIT_STATUS 1151, HOME_ALL_STATE 1158\n       (0 idle, 1 running, 2 done, 3 failed), ACTIVE_TOOL_NO 1172,\n     POSIN 0 + 2*axis (REAL lo-word-first), AXES_STATUS 900 + axis\n       (b0 enabled, b1 homed, b2 motion done), AXIS_ID_TAG 1350 + axis (robocnc 1.6.0),\n     KEEP_STATE 1800 + axis and KEEP_ON 1850 (robocnc 1.12.0, kept positions; 0.3.0): low byte\n       0 none, 1 referenced, 2 its drive was off while it stood still (KEEP_RESTORE_REQ 2860 gives the\n       saved position back, assumed), 3 its drive was off while it moved (reference it), 4 its\n       position is ASSUMED, 5 waiting for the drives; high byte the assumed restores since its\n       last reference. KEEP_ON: robocnc keeps positions (RoboStudio, system.json).\n   POS / STATUS / TAG are indexed by robocnc axis = the axis' EtherCAT address (bus_pos), the\n   order RoboStudio sets. TAG is the axis_id the axis carries there (-1 = none): the machine's\n   own axis number, by which the program finds each of its axes. Axes the machine does not\n   have read as zero.\n   LINK_OK is FALSE when a read failed; the outputs then keep their last values.\n   EN is the implicit IEC 61131-3 enable pin -- do not re-test EN."
   },
   {
    "name": "RCNC_STATE_REQ",

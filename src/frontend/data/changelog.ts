@@ -12,6 +12,13 @@ export interface ChangelogEntry {
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    version: '1.17.0',
+    date: '2026-12-05',
+    changes: [
+      'Library robocnc_link 0.4.0: RCNC_READ and RCNC_MT_BLOCK cover every robocnc axis, 50 (they stopped at 16); RCNC_READ also reads each axis\' kept-position state (KEEP, KEEP_ON; robocnc 1.12.0 and later). A program that uses them: its arrays are now 0..49.',
+    ],
+  },
+  {
     version: '1.16.9',
     date: '2026-12-01',
     changes: [

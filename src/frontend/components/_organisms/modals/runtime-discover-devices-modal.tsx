@@ -142,7 +142,7 @@ const RuntimeDiscoverDevicesModal = () => {
             <div className='flex h-full items-center justify-center px-4 text-center text-sm text-neutral-500 dark:text-neutral-400'>
               {phase === 'scanning'
                 ? 'Waiting for responses...'
-                : 'No devices replied. An MCM20.1 board does not answer a search: type its address (192.168.0.10 on the USB link).'}
+                : 'Nothing replied: the RoboPLC Suite compiler is not running on this PC. Start the editor from the RoboPLC Suite shortcut; for an MCM20.1 board the address is 127.0.0.1 (the compiler reaches the board).'}
             </div>
           ) : (
             <ul className='divide-y divide-neutral-200 dark:divide-neutral-800'>

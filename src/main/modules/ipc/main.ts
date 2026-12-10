@@ -892,8 +892,40 @@ class MainProcessBridge implements MainIpcModule {
 
       sock.on('error', (err) => finish(err))
 
-      // THIS PC IS NOT A DEVICE: the RoboPLC Suite's own runtime (its compile server, in WSL 1 on
-      // the PC's network) answers on every adapter of this PC; it is never an upload target.
+      // THIS PC: the RoboPLC Suite's compiler (its runtime in WSL) is what the editor connects to;
+      // it reaches an MCM20.1 board over ssh. It is asked directly at 127.0.0.1 and listed once as
+      // that address; its broadcast replies from this PC's adapters are the same compiler again.
+      const LOCAL = '127.0.0.1'
+      const report = (device: { ipAddress: string; hostname: string; runtimeVersion: string; apiPort: number }) => {
+        if (settled) return
+        discovered.set(device.ipAddress, device)
+        // Stream the live update to the renderer so the modal can append rows as devices come
+        // in, instead of waiting for the full timeout.
+        if (!senderWebContents.isDestroyed()) {
+          senderWebContents.send('runtime:device-discovered', device)
+        }
+      }
+      this.httpRequest({ method: 'GET', url: this.runtimeUrl(LOCAL, '/api/version') })
+        .then((res) => {
+          if (res.statusCode !== 200) return
+          let version = ''
+          try {
+            const v = (JSON.parse(res.data) as { version?: unknown }).version
+            if (typeof v === 'string') version = v
+          } catch {
+            /* a version-less answer still is the compiler */
+          }
+          report({
+            ipAddress: LOCAL,
+            hostname: 'This PC: RoboPLC Suite compiler',
+            runtimeVersion: version,
+            apiPort: 8443,
+          })
+        })
+        .catch(() => {
+          /* the Suite's compiler is not running on this PC */
+        })
+
       const ownAddresses = new Set<string>()
       for (const list of Object.values(networkInterfaces())) {
         for (const ifaceInfo of list ?? []) if (ifaceInfo.family === 'IPv4') ownAddresses.add(ifaceInfo.address)
@@ -919,19 +951,12 @@ class MainProcessBridge implements MainIpcModule {
           hostname?: unknown
           api_port?: unknown
         }
-        const device = {
+        report({
           ipAddress: rinfo.address,
           hostname: typeof p.hostname === 'string' ? p.hostname : '',
           runtimeVersion: typeof p.runtime_version === 'string' ? p.runtime_version : '',
           apiPort: typeof p.api_port === 'number' ? p.api_port : 8443,
-        }
-        discovered.set(device.ipAddress, device)
-        // Stream the live update to the renderer so the modal can
-        // append rows as devices come in, instead of waiting for the
-        // full timeout.
-        if (!senderWebContents.isDestroyed()) {
-          senderWebContents.send('runtime:device-discovered', device)
-        }
+        })
       })
 
       sock.bind(0, () => {

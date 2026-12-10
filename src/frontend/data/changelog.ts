@@ -12,6 +12,13 @@ export interface ChangelogEntry {
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    version: '1.17.2',
+    date: '2026-12-10',
+    changes: [
+      "The board's IP address is saved in the project when Connect succeeds. Before, it was lost at every restart unless the project was saved, so the Suite asked again for the address and the board password (the password is kept per address).",
+    ],
+  },
+  {
     version: '1.17.1',
     date: '2026-12-10',
     changes: [

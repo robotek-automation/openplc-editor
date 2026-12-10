@@ -1207,7 +1207,7 @@ export const DefaultWorkspaceActivityBar = ({ zoom }: DefaultWorkspaceActivityBa
   const ensureRuntimeConnection = useCallback(async (): Promise<boolean> => {
     const { consoleActions } = useOpenPLCStore.getState()
     {
-      const r = await connectToRuntime(runtime)
+      const r = await connectToRuntime(runtime, { project: projectPort })
       if (r.ok) return true
     }
     for (;;) {
@@ -1221,12 +1221,15 @@ export const DefaultWorkspaceActivityBar = ({ zoom }: DefaultWorkspaceActivityBa
         return false
       }
       if (answer.ip) st.deviceActions.setRuntimeIpAddress(answer.ip)
-      const r = await connectToRuntime(runtime, answer.password ? { boardPassword: answer.password } : {})
+      const r = await connectToRuntime(runtime, {
+        project: projectPort,
+        ...(answer.password ? { boardPassword: answer.password } : {}),
+      })
       if (r.ok) return true
       if (r.reason === 'cancelled') return false
       consoleActions.addLog({ id: crypto.randomUUID(), level: 'warning', message: `Not connected: ${r.reason}` })
     }
-  }, [runtime])
+  }, [runtime, projectPort])
 
   // CONNECT WHEN A PROJECT OPENS (user, 2026-11-24): a project whose target is a RoboPLC board asks
   // at once -- the same dialog as Login while not connected: the board's address and password, then

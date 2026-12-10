@@ -7,8 +7,10 @@
  *      older runtime without a version asks before going on.
  *   3. The Suite's own login when the launcher handed one over, else the login dialog (whose
  *      outcome this waits for), or the create-user dialog on a runtime without users.
- *   4. Dev mode: a password typed for a successful connection is kept for the next one.
+ *   4. A password typed for a successful connection is kept for the next one, and the board's
+ *      address is written into the project, so the next start connects to the same board with it.
  */
+import type { ProjectPort } from '../../middleware/shared/ports/project-port'
 import type { RuntimePort } from '../../middleware/shared/ports/runtime-port'
 import { openPLCStoreBase } from '../store'
 import { validateRuntimeVersion } from '../utils/device'
@@ -46,7 +48,7 @@ export function needsBoardPassword(deviceBoard: string | undefined): boolean {
 
 export async function connectToRuntime(
   runtime: RuntimePort,
-  req: { boardPassword?: string } = {},
+  req: { boardPassword?: string; project?: ProjectPort } = {},
 ): Promise<ConnectResult> {
   const state = openPLCStoreBase.getState()
   const { deviceActions, modalActions } = state
@@ -124,7 +126,33 @@ export async function connectToRuntime(
 
   // a password typed for this board is kept for good (encrypted for this Windows user, never shown)
   if (req.boardPassword) void runtime.rememberBoardPassword?.(ip)
+  if (req.project) await keepBoardAddress(req.project, ip)
   return { ok: true }
+}
+
+/**
+ * The address of a board that connected goes into the project (devices/configuration.json) at
+ * once: without it the next start has no address, so neither the board nor the password kept for
+ * it is found. Only that field changes on disk; other unsaved board settings stay unsaved.
+ */
+export async function keepBoardAddress(project: ProjectPort, ip: string): Promise<void> {
+  const projectPath = openPLCStoreBase.getState().project.meta.path
+  if (!projectPath || !ip) return
+  const file = `${projectPath}/devices/configuration.json`.replace(/\/+/g, '/')
+  try {
+    const r = await project.readFileContent(file)
+    const onDisk: Record<string, unknown> =
+      r.success && r.content
+        ? (JSON.parse(r.content) as Record<string, unknown>)
+        : {
+            ...openPLCStoreBase.getState().deviceDefinitions.configuration,
+          }
+    if (onDisk.runtimeIpAddress === ip) return
+    onDisk.runtimeIpAddress = ip
+    await project.saveFile(file, JSON.stringify(onDisk, null, 2))
+  } catch {
+    // a project that cannot be written (read-only folder): the address is typed again next time
+  }
 }
 
 /**

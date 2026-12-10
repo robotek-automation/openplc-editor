@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/no-misused-promises */
 import type { TimingStats } from '@root/middleware/shared/ports/types'
-import { useCapabilities, useDevice, useRuntime } from '@root/middleware/shared/providers/platform-context'
+import { useCapabilities, useDevice, useProject, useRuntime } from '@root/middleware/shared/providers/platform-context'
 import { resolveTargetCapabilities } from '@root/middleware/shared/utils/target-capabilities'
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 
@@ -32,6 +32,7 @@ const Board = memo(function () {
   const capabilities = useCapabilities()
   const device = useDevice()
   const runtime = useRuntime()
+  const projectPort = useProject()
 
   const {
     deviceAvailableOptions: { availableBoards },
@@ -374,7 +375,7 @@ const Board = memo(function () {
     // The shared connect path (services/runtime-connect.ts): the same one Login uses when not
     // connected. A password typed here is kept for this board once it connects.
     const typed = boardPassword
-    const result = await connectToRuntime(runtime, typed ? { boardPassword: typed } : {})
+    const result = await connectToRuntime(runtime, { project: projectPort, ...(typed ? { boardPassword: typed } : {}) })
     if (typed) setBoardPassword('')
     setBoardPasswordSet(await runtime.hasBoardPassword())
     if (!result.ok && result.reason !== 'cancelled') {
@@ -384,7 +385,15 @@ const Board = memo(function () {
         message: `Not connected: ${result.reason}`,
       })
     }
-  }, [runtime, runtimeIpAddress, boardPassword, connectionStatus, setRuntimeConnectionStatus, setRuntimeJwtToken])
+  }, [
+    runtime,
+    projectPort,
+    runtimeIpAddress,
+    boardPassword,
+    connectionStatus,
+    setRuntimeConnectionStatus,
+    setRuntimeJwtToken,
+  ])
 
   // Enable timing stats in global polling when this screen is visible
   useEffect(() => {
